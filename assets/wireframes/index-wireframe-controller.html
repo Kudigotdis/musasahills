@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musasa Hills App Navigator</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="public/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="public/apple-touch-icon.png">
+  <link rel="manifest" href="public/manifest.json">
+  <meta name="theme-color" content="#2A5D3A">
+  <style>
+    :root {
+      --mh-white: #fff;
+      --mh-gold: #b6964d;
+      --mh-green: #2a5d3a;
+      --mh-grey-25: rgba(232, 232, 232, 0.25);
+      --mh-text: #1f3f2d;
+      --mh-soft: #5a6c5f;
+      --mh-border: rgba(42, 93, 58, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", Arial, sans-serif; color: var(--mh-text); background: linear-gradient(180deg, #fff, #f7faf7); }
+    .app { display: grid; grid-template-columns: 330px 1fr; min-height: 100vh; }
+    .left { border-right: 1px solid var(--mh-border); background: var(--mh-white); }
+    .head { padding: 14px; background: linear-gradient(90deg, rgba(182,150,77,.16), rgba(42,93,58,.08)); border-bottom: 1px solid var(--mh-border); }
+    .head h1 { font-size: 1.05rem; }
+    .head p { font-size: .8rem; color: var(--mh-soft); margin-top: 3px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--mh-border);
+      object-fit: cover;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .spec { margin-top: 8px; font-size: .72rem; display: inline-block; background: var(--mh-grey-25); border: 1px solid var(--mh-border); border-radius: 999px; padding: 4px 8px; }
+
+    .accordions { padding: 10px; display: grid; gap: 8px; max-height: calc(100vh - 110px); overflow: auto; }
+    details { border: 1px solid var(--mh-border); border-radius: 10px; overflow: hidden; background: var(--mh-white); }
+    summary { list-style: none; cursor: pointer; padding: 9px 10px; font-size: .84rem; font-weight: 700; background: linear-gradient(90deg, rgba(182,150,77,.12), rgba(42,93,58,.07)); }
+    summary::-webkit-details-marker { display: none; }
+    .step-list { padding: 8px; display: grid; gap: 6px; }
+    .step-btn { width: 100%; text-align: left; border: 1px solid var(--mh-border); background: var(--mh-grey-25); color: var(--mh-text); border-radius: 8px; padding: 7px 8px; font-size: .78rem; cursor: pointer; }
+    .step-btn.active { border-color: var(--mh-gold); background: rgba(182,150,77,.16); }
+
+    .right { display: grid; grid-template-rows: auto 1fr; }
+    .toolbar { padding: 10px; border-bottom: 1px solid var(--mh-border); background: #fff; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .toolbar .title { font-size: .9rem; font-weight: 700; margin-right: auto; }
+    .toolbar button { border: 1px solid var(--mh-border); background: #fff; color: var(--mh-text); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+    .toolbar button.primary { border-color: var(--mh-gold); background: rgba(182,150,77,.16); }
+    .toolbar .status { font-size: .76rem; color: var(--mh-soft); }
+    .progress { font-size: .76rem; color: var(--mh-soft); background: var(--mh-grey-25); border: 1px solid var(--mh-border); border-radius: 999px; padding: 3px 8px; }
+    .search { border: 1px solid var(--mh-border); border-radius: 999px; padding: 6px 10px; min-width: 180px; font-size: .76rem; }
+    .quick-loops { display: flex; gap: 6px; flex-wrap: wrap; }
+    .quick-loops button { border: 1px solid var(--mh-border); background: var(--mh-grey-25); color: var(--mh-text); border-radius: 999px; padding: 5px 9px; font-size: .72rem; cursor: pointer; }
+    iframe { width: 100%; height: calc(100vh - 56px); border: 0; background: #fff; }
+    .audit {
+      border-top: 1px solid var(--mh-border);
+      background: #fff;
+      padding: 8px 10px;
+      display: grid;
+      gap: 4px;
+      font-size: .76rem;
+      color: var(--mh-soft);
+    }
+    .audit strong { color: var(--mh-text); }
+    .open-loops { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .open-loops button { border: 1px solid var(--mh-border); background: var(--mh-grey-25); border-radius: 999px; padding: 4px 8px; font-size: .72rem; cursor: pointer; }
+    .open-loops button.active-loop { border-color: var(--mh-gold); background: rgba(182,150,77,.18); }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
+      .left { border-right: none; border-bottom: 1px solid var(--mh-border); }
+      .accordions { max-height: 42vh; }
+      iframe { height: 58vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="left">
+      <div class="head">
+        <div class="brand-row">
+          <img class="brand-logo" src="assets/images/musasa-hills-logo.png" alt="Musasa Hills logo">
+          <div>
+            <h1>Musasa Hills Flow Control</h1>
+            <p>All wireframes acknowledged. Vertical accordion. No chevrons.</p>
+          </div>
+        </div>
+        <div class="spec">167.7 x 78 x 9.1 mm</div>
+      </div>
+      <div id="accordions" class="accordions"></div>
+    </aside>
+
+    <section class="right">
+      <div class="toolbar">
+        <div id="stepTitle" class="title">Select a flow step</div>
+        <button id="prevBtn" type="button">Prev</button>
+        <button id="nextBtn" type="button">Next</button>
+        <button id="loopBtn" type="button" class="primary">Complete Loop</button>
+        <button id="homeBtn" type="button">Home</button>
+        <button id="markDoneBtn" type="button">Mark Step Done</button>
+        <button id="unmarkBtn" type="button">Unmark Step</button>
+        <button id="runLoopBtn" type="button">Run Module Loop</button>
+        <button id="resetBtn" type="button">Reset Progress</button>
+        <button id="nextOpenBtn" type="button">Go To Next Open Loop</button>
+        <button id="closeCurrentLoopBtn" type="button">Close Current Loop</button>
+        <button id="autoCloseBtn" type="button" class="primary">Auto Close All Loops</button>
+        <button id="reportBtn" type="button">Loop Report</button>
+        <button id="exportBtn" type="button">Export Progress</button>
+        <button id="importBtn" type="button">Import Progress</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none">
+        <input id="searchInput" class="search" type="search" placeholder="Filter steps">
+        <div class="quick-loops">
+          <button type="button" data-range="1A:1D">Rooms Loop</button>
+          <button type="button" data-range="2A:2I">Bookings Loop</button>
+          <button type="button" data-range="3A:3D">Revenue Loop</button>
+          <button type="button" data-range="4A:4D">Stock Loop</button>
+          <button type="button" data-range="5A:5D">Transit Loop</button>
+          <button type="button" data-range="G1:G6">Global Loop</button>
+          <button type="button" data-range="M1A:M1C">Missing M1 Loop</button>
+          <button type="button" data-range="M2A:M2C">Missing M2 Loop</button>
+          <button type="button" data-range="M3A:M3B">Missing M3 Loop</button>
+          <button type="button" data-range="M4A:M4B">Missing M4 Loop</button>
+          <button type="button" data-range="M5A:M5B">Missing M5 Loop</button>
+          <button type="button" data-range="M6A:M6B">Missing M6 Loop</button>
+          <button type="button" data-range="M7A:M7B">Missing M7 Loop</button>
+        </div>
+        <div id="progress" class="progress"></div>
+        <div id="status" class="status"></div>
+        <div class="status">Keys: `←` prev, `→` next, `D` done, `O` next open</div>
+      </div>
+      <iframe id="viewer" src="musasa_hills_app_wireframes.html" title="Musasa Hills wireframe viewer"></iframe>
+      <div id="audit" class="audit"></div>
+    </section>
+  </div>
+
+  <script>
+    const flows = [
+      {
+        name: "Core App",
+        open: true,
+        steps: [
+          { id: "A0", label: "Master Core Wireframes", file: "musasa_hills_app_wireframes.html" },
+          { id: "1A", label: "State 1A - Room list", file: "musasa_hills_app_wireframes.html" },
+          { id: "1B", label: "State 1B - Guest tab ledger", file: "musasa_hills_app_wireframes.html" },
+          { id: "1C", label: "State 1C - Checkout and billing", file: "musasa_hills_app_wireframes.html" },
+          { id: "1D", label: "State 1D - Housekeeping dashboard", file: "musasa_hills_app_wireframes.html" },
+          { id: "2A", label: "State 2A - Day timeline", file: "musasa_hills_app_wireframes.html" },
+          { id: "2B", label: "State 2B - New reservation form", file: "musasa_hills_app_wireframes.html" },
+          { id: "2C", label: "State 2C - Validation errors", file: "musasa_hills_app_wireframes.html" },
+          { id: "2D", label: "State 2D - Policy rejection", file: "musasa_hills_app_wireframes.html" },
+          { id: "2E", label: "State 2E - Online queue", file: "musasa_hills_app_wireframes.html" },
+          { id: "2F", label: "State 2F - Cancellation refund", file: "musasa_hills_app_wireframes.html" },
+          { id: "2G", label: "State 2G - Late cancellation", file: "musasa_hills_app_wireframes.html" },
+          { id: "2H", label: "State 2H - Visitor cap breach", file: "musasa_hills_app_wireframes.html" },
+          { id: "2I", label: "State 2I - Wedding event block", file: "musasa_hills_app_wireframes.html" },
+          { id: "3A", label: "State 3A - Rate controls", file: "musasa_hills_app_wireframes.html" },
+          { id: "3B", label: "State 3B - Revenue projections", file: "musasa_hills_app_wireframes.html" },
+          { id: "3C", label: "State 3C - Floor guardrail error", file: "musasa_hills_app_wireframes.html" },
+          { id: "3D", label: "State 3D - Night audit", file: "musasa_hills_app_wireframes.html" },
+          { id: "4A", label: "State 4A - Empty stock state", file: "musasa_hills_app_wireframes.html" },
+          { id: "4B", label: "State 4B - Physical count form", file: "musasa_hills_app_wireframes.html" },
+          { id: "4C", label: "State 4C - Shopping list", file: "musasa_hills_app_wireframes.html" },
+          { id: "4D", label: "State 4D - Wedding BEO run sheet", file: "musasa_hills_app_wireframes.html" },
+          { id: "5A", label: "State 5A - Dispatch panel", file: "musasa_hills_app_wireframes.html" },
+          { id: "5B", label: "State 5B - Trip log", file: "musasa_hills_app_wireframes.html" },
+          { id: "5C", label: "State 5C - Bottom drawer picker", file: "musasa_hills_app_wireframes.html" },
+          { id: "5D", label: "State 5D - Gate access log", file: "musasa_hills_app_wireframes.html" },
+          { id: "G1", label: "State G1 - Maintenance ticket", file: "musasa_hills_app_wireframes.html" },
+          { id: "G2", label: "State G2 - Conflict resolution", file: "musasa_hills_app_wireframes.html" },
+          { id: "G3", label: "State G3 - Staff login", file: "musasa_hills_app_wireframes.html" },
+          { id: "G4", label: "State G4 - Driver filtered view", file: "musasa_hills_app_wireframes.html" },
+          { id: "G5", label: "State G5 - Cleaner filtered view", file: "musasa_hills_app_wireframes.html" },
+          { id: "G6", label: "State G6 - Utility log", file: "musasa_hills_app_wireframes.html" }
+        ]
+      },
+      {
+        name: "Missing Sets",
+        steps: [
+          { id: "M1A", label: "Missing audit intake", file: "musasa_missing_wireframes.html" },
+          { id: "M1B", label: "Settings/Admin gap set", file: "musasa_missing_wireframes.html" },
+          { id: "M1C", label: "Operations gap set", file: "musasa_missing_wireframes.html" },
+          { id: "M2A", label: "Complete missing - foundation", file: "musasa_missing_wireframes_2.html" },
+          { id: "M2B", label: "Complete missing - finance/exports", file: "musasa_missing_wireframes_2.html" },
+          { id: "M2C", label: "Complete missing - staffing/alerts", file: "musasa_missing_wireframes_2.html" },
+          { id: "M3A", label: "Still missing - baseline", file: "musasa_still_missing_wireframes.html" },
+          { id: "M3B", label: "Still missing - execution", file: "musasa_still_missing_wireframes.html" },
+          { id: "M4A", label: "Advanced features - controls", file: "musasa_still_missing_wireframes2.html" },
+          { id: "M4B", label: "Advanced features - automation", file: "musasa_still_missing_wireframes2.html" },
+          { id: "M5A", label: "Guest questionnaire - profile", file: "musasa_still_missing_wireframes3.html" },
+          { id: "M5B", label: "Guest questionnaire - completion", file: "musasa_still_missing_wireframes3.html" },
+          { id: "M6A", label: "Gallery module - public tabs", file: "musasa_still_missing_wireframes4_gallery_sections.html" },
+          { id: "M6B", label: "Gallery module - upload/admin", file: "musasa_still_missing_wireframes4_gallery_sections.html" },
+          { id: "M7A", label: "Complete features - rollout", file: "musasa_still_missing_wireframes5.html" },
+          { id: "M7B", label: "Complete features - closeout", file: "musasa_still_missing_wireframes5.html" }
+        ]
+      }
+    ];
+
+    const flatSteps = flows.flatMap(group => group.steps.map(step => ({ ...step, group: group.name })));
+    let current = 0;
+
+    const accordionWrap = document.getElementById("accordions");
+    const viewer = document.getElementById("viewer");
+    const stepTitle = document.getElementById("stepTitle");
+    const status = document.getElementById("status");
+    const progress = document.getElementById("progress");
+    const searchInput = document.getElementById("searchInput");
+    const audit = document.getElementById("audit");
+    const storageKey = "musasa-flow-completed-v1";
+    let completed = new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
+    const timeKey = "musasa-flow-completed-at-v1";
+    let completedAt = JSON.parse(localStorage.getItem(timeKey) || "{}");
+    const requiredLoops = [
+      ["1A","1D"],["2A","2I"],["3A","3D"],["4A","4D"],["5A","5D"],["G1","G6"],
+      ["M1A","M1C"],["M2A","M2C"],["M3A","M3B"],["M4A","M4B"],["M5A","M5B"],["M6A","M6B"],["M7A","M7B"]
+    ];
+
+    function renderAccordions() {
+      accordionWrap.innerHTML = "";
+      const q = (searchInput.value || "").trim().toLowerCase();
+      flows.forEach(group => {
+        const details = document.createElement("details");
+        if (group.open) details.open = true;
+
+        const summary = document.createElement("summary");
+        summary.textContent = group.name;
+        details.appendChild(summary);
+
+        const list = document.createElement("div");
+        list.className = "step-list";
+
+        group.steps.forEach(step => {
+          const hay = `${step.id} ${step.label} ${group.name}`.toLowerCase();
+          if (q && !hay.includes(q)) return;
+          const btn = document.createElement("button");
+          btn.className = "step-btn";
+          btn.dataset.stepId = step.id;
+          btn.textContent = marker(step.id) + step.id + " - " + step.label;
+          btn.addEventListener("click", () => jumpToStep(step.id));
+          list.appendChild(btn);
+        });
+
+        details.appendChild(list);
+        accordionWrap.appendChild(details);
+      });
+      syncButtons();
+    }
+
+    function saveState() {
+      localStorage.setItem(storageKey, JSON.stringify([...completed]));
+      localStorage.setItem(timeKey, JSON.stringify(completedAt));
+    }
+
+    function validateLoopRanges() {
+      const issues = [];
+      requiredLoops.forEach(([startId, endId]) => {
+        const startIdx = flatSteps.findIndex(s => s.id === startId);
+        const endIdx = flatSteps.findIndex(s => s.id === endId);
+        if (startIdx < 0 || endIdx < 0) issues.push(`Missing range ID: ${startId}:${endId}`);
+        if (startIdx > endIdx) issues.push(`Invalid order: ${startId}:${endId}`);
+      });
+      return issues;
+    }
+
+    function pruneOrphanTimestamps() {
+      const valid = new Set(flatSteps.map(s => s.id));
+      Object.keys(completedAt).forEach(id => {
+        if (!valid.has(id) || !completed.has(id)) delete completedAt[id];
+      });
+    }
+
+    function jumpToStep(stepId) {
+      const idx = flatSteps.findIndex(s => s.id === stepId);
+      if (idx >= 0) {
+        current = idx;
+        loadCurrent();
+      }
+    }
+
+    function marker(stepId) {
+      return completed.has(stepId) ? "[Done] " : "";
+    }
+
+    function moduleProgressText(groupName) {
+      const inGroup = flatSteps.filter(s => s.group === groupName);
+      const doneCount = inGroup.filter(s => completed.has(s.id)).length;
+      return `${groupName}: ${doneCount}/${inGroup.length} done`;
+    }
+
+    function setHash(stepId) {
+      history.replaceState(null, "", "#" + stepId);
+    }
+
+    function readHash() {
+      const stepId = location.hash.replace("#", "").trim();
+      if (!stepId) return -1;
+      return flatSteps.findIndex(s => s.id === stepId);
+    }
+
+    function loadCurrent() {
+      const step = flatSteps[current];
+      viewer.src = step.file;
+      stepTitle.textContent = `${step.group} - ${step.id}: ${step.label}`;
+      status.textContent = `Step ${current + 1} of ${flatSteps.length}`;
+      if (completedAt[step.id]) status.textContent += ` | Done at ${completedAt[step.id]}`;
+      progress.textContent = moduleProgressText(step.group);
+      setHash(step.id);
+      renderAudit();
+      syncButtons();
+    }
+
+    function injectLogoIntoFrame() {
+      try {
+        const doc = viewer.contentDocument;
+        if (!doc || !doc.body) return;
+        if (doc.getElementById("mh-global-logo")) return;
+
+        const style = doc.createElement("style");
+        style.textContent = `
+          #mh-global-logo {
+            position: fixed;
+            top: 8px;
+            right: 8px;
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: 1px solid rgba(42,93,58,.25);
+            background: #fff;
+            object-fit: cover;
+            z-index: 2147483647;
+            box-shadow: 0 3px 10px rgba(0,0,0,.12);
+          }
+        `;
+        doc.head.appendChild(style);
+
+        const img = doc.createElement("img");
+        img.id = "mh-global-logo";
+        img.src = "assets/images/musasa-hills-logo.png";
+        img.alt = "Musasa Hills logo";
+        doc.body.appendChild(img);
+      } catch (e) {
+        // noop for any non-accessible frame case
+      }
+    }
+
+    function renderAudit() {
+      const rows = flows.map(group => {
+        const inGroup = flatSteps.filter(s => s.group === group.name);
+        const done = inGroup.filter(s => completed.has(s.id)).length;
+        const pct = Math.round((done / inGroup.length) * 100);
+        return `<div><strong>${group.name}</strong>: ${done}/${inGroup.length} complete (${pct}%)</div>`;
+      }).join("");
+      const totalDone = flatSteps.filter(s => completed.has(s.id)).length;
+      const totalPct = Math.round((totalDone / flatSteps.length) * 100);
+      const openLoops = requiredLoops.filter(([startId, endId]) => {
+        const startIdx = flatSteps.findIndex(s => s.id === startId);
+        const endIdx = flatSteps.findIndex(s => s.id === endId);
+        if (startIdx < 0 || endIdx < 0 || endIdx < startIdx) return true;
+        for (let i = startIdx; i <= endIdx; i += 1) {
+          if (!completed.has(flatSteps[i].id)) return true;
+        }
+        return false;
+      });
+      const gateText = openLoops.length === 0
+        ? "<div><strong>Completion Gate:</strong> All loops closed.</div>"
+        : `<div><strong>Completion Gate:</strong> ${openLoops.length} loop(s) still open.</div>`;
+      const currentLoop = loopRangeForStep(flatSteps[current].id);
+      const openLoopButtons = openLoops.length
+        ? `<div class="open-loops">${openLoops.map(([s, e]) => {
+            const active = currentLoop && currentLoop[0] === s && currentLoop[1] === e ? "active-loop" : "";
+            return `<button type="button" class="${active}" data-open-loop="${s}:${e}">${s}-${e}</button>`;
+          }).join("")}</div>`
+        : "";
+      const rangeIssues = validateLoopRanges();
+      const issuesText = rangeIssues.length
+        ? `<div><strong>Range Issues:</strong> ${rangeIssues.join(" | ")}</div>`
+        : "<div><strong>Range Issues:</strong> none</div>";
+      audit.innerHTML = `<div><strong>Flow Validation:</strong> ${totalDone}/${flatSteps.length} steps complete (${totalPct}%)</div>${gateText}${openLoopButtons}${issuesText}${rows}`;
+      audit.querySelectorAll("[data-open-loop]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const [startId] = btn.dataset.openLoop.split(":");
+          jumpToStep(startId);
+        });
+      });
+    }
+
+    function buildLoopReport() {
+      const lines = [];
+      lines.push("Musasa Hills Loop Report");
+      lines.push("Date: " + new Date().toISOString());
+      lines.push("");
+      requiredLoops.forEach(([startId, endId]) => {
+        const startIdx = flatSteps.findIndex(s => s.id === startId);
+        const endIdx = flatSteps.findIndex(s => s.id === endId);
+        if (startIdx < 0 || endIdx < 0 || endIdx < startIdx) {
+          lines.push(`${startId}-${endId}: INVALID RANGE`);
+          return;
+        }
+        const steps = flatSteps.slice(startIdx, endIdx + 1);
+        const done = steps.filter(s => completed.has(s.id)).length;
+        const pct = Math.round((done / steps.length) * 100);
+        lines.push(`${startId}-${endId}: ${done}/${steps.length} (${pct}%)`);
+      });
+      return lines.join("\n");
+    }
+
+    function firstIncompleteStepInRange(startId, endId) {
+      const startIdx = flatSteps.findIndex(s => s.id === startId);
+      const endIdx = flatSteps.findIndex(s => s.id === endId);
+      if (startIdx < 0 || endIdx < 0 || endIdx < startIdx) return null;
+      for (let i = startIdx; i <= endIdx; i += 1) {
+        if (!completed.has(flatSteps[i].id)) return flatSteps[i];
+      }
+      return null;
+    }
+
+    function nextOpenLoopStep() {
+      for (const [startId, endId] of requiredLoops) {
+        const firstIncomplete = firstIncompleteStepInRange(startId, endId);
+        if (firstIncomplete) return firstIncomplete.id;
+      }
+      return null;
+    }
+
+    function loopRangeForStep(stepId) {
+      const idx = flatSteps.findIndex(s => s.id === stepId);
+      if (idx < 0) return null;
+      for (const [startId, endId] of requiredLoops) {
+        const startIdx = flatSteps.findIndex(s => s.id === startId);
+        const endIdx = flatSteps.findIndex(s => s.id === endId);
+        if (startIdx >= 0 && endIdx >= startIdx && idx >= startIdx && idx <= endIdx) return [startId, endId];
+      }
+      return null;
+    }
+
+    function syncButtons() {
+      document.querySelectorAll(".step-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.stepId === flatSteps[current].id);
+        const step = flatSteps.find(s => s.id === btn.dataset.stepId);
+        btn.textContent = marker(step.id) + step.id + " - " + step.label;
+      });
+      document.getElementById("prevBtn").disabled = current === 0;
+      document.getElementById("nextBtn").disabled = current === flatSteps.length - 1;
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (current > 0) { current -= 1; loadCurrent(); }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (current < flatSteps.length - 1) { current += 1; loadCurrent(); }
+    });
+
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      current = 0;
+      loadCurrent();
+    });
+
+    document.getElementById("loopBtn").addEventListener("click", () => {
+      const groupName = flatSteps[current].group;
+      const groupStepIndexes = flatSteps
+        .map((s, i) => ({ s, i }))
+        .filter(x => x.s.group === groupName)
+        .map(x => x.i);
+      groupStepIndexes.forEach(i => {
+        const id = flatSteps[i].id;
+        completed.add(id);
+        if (!completedAt[id]) completedAt[id] = new Date().toISOString();
+      });
+      saveState();
+      current = groupStepIndexes[0];
+      loadCurrent();
+    });
+
+    document.getElementById("markDoneBtn").addEventListener("click", () => {
+      const id = flatSteps[current].id;
+      completed.add(id);
+      if (!completedAt[id]) completedAt[id] = new Date().toISOString();
+      saveState();
+      loadCurrent();
+    });
+
+    document.getElementById("unmarkBtn").addEventListener("click", () => {
+      const id = flatSteps[current].id;
+      completed.delete(id);
+      delete completedAt[id];
+      saveState();
+      loadCurrent();
+    });
+
+    document.getElementById("runLoopBtn").addEventListener("click", () => {
+      const groupName = flatSteps[current].group;
+      const inGroup = flatSteps.filter(s => s.group === groupName);
+      inGroup.forEach(step => {
+        completed.add(step.id);
+        if (!completedAt[step.id]) completedAt[step.id] = new Date().toISOString();
+      });
+      saveState();
+      const currentIdxInGroup = inGroup.findIndex(s => s.id === flatSteps[current].id);
+      const nextIdxInGroup = (currentIdxInGroup + 1) % inGroup.length;
+      const nextStepId = inGroup[nextIdxInGroup].id;
+      jumpToStep(nextStepId);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      completed = new Set();
+      localStorage.removeItem(storageKey);
+      completedAt = {};
+      localStorage.removeItem(timeKey);
+      loadCurrent();
+    });
+
+    document.getElementById("nextOpenBtn").addEventListener("click", () => {
+      const targetStepId = nextOpenLoopStep();
+      if (!targetStepId) {
+        alert("All loops are already closed.");
+        return;
+      }
+      jumpToStep(targetStepId);
+    });
+
+    document.getElementById("closeCurrentLoopBtn").addEventListener("click", () => {
+      const range = loopRangeForStep(flatSteps[current].id);
+      if (!range) return;
+      const [startId, endId] = range;
+      const startIdx = flatSteps.findIndex(s => s.id === startId);
+      const endIdx = flatSteps.findIndex(s => s.id === endId);
+      if (startIdx < 0 || endIdx < 0 || endIdx < startIdx) return;
+      for (let i = startIdx; i <= endIdx; i += 1) {
+        const id = flatSteps[i].id;
+        completed.add(id);
+        if (!completedAt[id]) completedAt[id] = new Date().toISOString();
+      }
+      saveState();
+      loadCurrent();
+    });
+
+    document.getElementById("autoCloseBtn").addEventListener("click", () => {
+      requiredLoops.forEach(([startId, endId]) => {
+        const startIdx = flatSteps.findIndex(s => s.id === startId);
+        const endIdx = flatSteps.findIndex(s => s.id === endId);
+        if (startIdx < 0 || endIdx < 0 || endIdx < startIdx) return;
+        for (let i = startIdx; i <= endIdx; i += 1) {
+          const id = flatSteps[i].id;
+          completed.add(id);
+          if (!completedAt[id]) completedAt[id] = new Date().toISOString();
+        }
+      });
+      saveState();
+      loadCurrent();
+    });
+
+    document.getElementById("reportBtn").addEventListener("click", () => {
+      const report = buildLoopReport();
+      alert(report);
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        totalSteps: flatSteps.length,
+        completedStepIds: [...completed],
+        completedAt
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "musasa-loop-progress.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+
+    document.getElementById("importFile").addEventListener("change", async (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const raw = await file.text();
+        const parsed = JSON.parse(raw);
+        const validIds = new Set(flatSteps.map(s => s.id));
+        const imported = Array.isArray(parsed.completedStepIds) ? parsed.completedStepIds : [];
+        completed = new Set(imported.filter(id => validIds.has(id)));
+        completedAt = parsed.completedAt && typeof parsed.completedAt === "object" ? parsed.completedAt : {};
+        saveState();
+        loadCurrent();
+      } catch (e) {
+        alert("Invalid progress file.");
+      } finally {
+        event.target.value = "";
+      }
+    });
+
+    document.querySelectorAll("[data-range]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const [startId, endId] = btn.dataset.range.split(":");
+        const startIdx = flatSteps.findIndex(s => s.id === startId);
+        const endIdx = flatSteps.findIndex(s => s.id === endId);
+        if (startIdx < 0 || endIdx < 0 || endIdx < startIdx) return;
+        for (let i = startIdx; i <= endIdx; i += 1) {
+          const id = flatSteps[i].id;
+          completed.add(id);
+          if (!completedAt[id]) completedAt[id] = new Date().toISOString();
+        }
+        saveState();
+        current = startIdx;
+        loadCurrent();
+      });
+    });
+
+    pruneOrphanTimestamps();
+    saveState();
+    searchInput.addEventListener("input", renderAccordions);
+    renderAccordions();
+    const hashIndex = readHash();
+    if (hashIndex >= 0) current = hashIndex;
+    loadCurrent();
+
+    window.addEventListener("hashchange", () => {
+      const idx = readHash();
+      if (idx >= 0 && idx !== current) {
+        current = idx;
+        loadCurrent();
+      }
+    });
+
+    viewer.addEventListener("load", injectLogoIntoFrame);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target && ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+      if (e.key === "ArrowRight" && current < flatSteps.length - 1) { current += 1; loadCurrent(); }
+      if (e.key === "ArrowLeft" && current > 0) { current -= 1; loadCurrent(); }
+      if (e.key.toLowerCase() === "d") {
+        const id = flatSteps[current].id;
+        completed.add(id);
+        if (!completedAt[id]) completedAt[id] = new Date().toISOString();
+        saveState();
+        loadCurrent();
+      }
+      if (e.key.toLowerCase() === "o") {
+        const targetStepId = nextOpenLoopStep();
+        if (targetStepId) jumpToStep(targetStepId);
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

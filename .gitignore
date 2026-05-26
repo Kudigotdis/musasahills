@@ -1,0 +1,7 @@
+node_modules
+dist
+public/assets
+assets/images
+.env
+.DS_Store
+*.local

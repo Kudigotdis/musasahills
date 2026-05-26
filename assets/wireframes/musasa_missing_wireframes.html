@@ -1,0 +1,574 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sh{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-text-secondary);padding:1.5rem 0 0.5rem;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1rem}
+.sh:first-child{padding-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:1.5rem}
+.lbl{font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px}
+.phone{width:100%;background:var(--color-background-secondary);border-radius:18px;border:1.5px solid var(--color-border-secondary);overflow:hidden}
+.ps{background:var(--color-background-tertiary);font-size:8px;color:var(--color-text-tertiary);padding:4px 8px;display:flex;justify-content:space-between;border-bottom:0.5px solid var(--color-border-tertiary)}
+.ph{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:6px 8px;height:50px;display:flex;align-items:center;justify-content:space-between}
+.pht{font-size:9px;font-weight:500}
+.pc{min-height:220px;background:var(--color-background-primary);padding:6px;font-size:9px;line-height:1.5}
+.pn{background:var(--color-background-secondary);border-top:0.5px solid var(--color-border-tertiary);padding:4px 0 6px;display:flex;justify-content:space-around}
+.pni{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7.5px;color:var(--color-text-secondary)}
+.pni.a{color:var(--color-text-info)}
+.ni{font-size:13px}
+.pr{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:8.5px}
+.pr:last-child{border-bottom:none}
+.pl{color:var(--color-text-secondary)}
+.pv{font-weight:500}
+.psec{font-size:7.5px;font-weight:500;color:var(--color-text-secondary);padding:4px 0 2px;text-transform:uppercase;letter-spacing:0.05em}
+.pb{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:4px;padding:3px 6px;font-size:7.5px;text-align:center;display:block;width:100%;margin-top:4px;color:var(--color-text-primary)}
+.pbp{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent}
+.pbd{background:var(--color-background-danger);color:var(--color-text-danger);border-color:transparent}
+.pbw{background:var(--color-background-warning);color:var(--color-text-warning);border-color:transparent}
+.pbs{background:var(--color-background-success);color:var(--color-text-success);border-color:transparent}
+.pi{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:4px;padding:3px 5px;font-size:8px;width:100%;margin-top:3px;color:var(--color-text-primary)}
+.pdiv{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:5px 0}
+.ptot{font-weight:500;font-size:9.5px;display:flex;justify-content:space-between;padding:4px 0 0}
+.tag{font-size:7.5px;padding:1px 5px;border-radius:8px;font-weight:500}
+.tag-g{background:#d1fae5;color:#065f46}
+.tag-r{background:#fee2e2;color:#991b1b}
+.tag-b{background:#dbeafe;color:#1e40af}
+.tag-y{background:#fef3c7;color:#92400e}
+.ab{border-radius:5px;padding:5px 7px;font-size:8px;margin:4px 0}
+.ai{background:var(--color-background-info);color:var(--color-text-info)}
+.aw{background:var(--color-background-warning);color:var(--color-text-warning)}
+.ae{background:var(--color-background-danger);color:var(--color-text-danger)}
+.as{background:var(--color-background-success);color:var(--color-text-success)}
+.card{border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px;margin-bottom:5px}
+.sdot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:3px;vertical-align:middle}
+.dg{background:#22c55e}.da{background:#f59e0b}
+.chk{width:9px;height:9px;border:0.5px solid var(--color-border-secondary);border-radius:2px;flex-shrink:0;background:var(--color-background-secondary)}
+.chkd{background:var(--color-text-info);border-color:var(--color-text-info)}
+.ci{display:flex;align-items:center;gap:5px;padding:2px 0;font-size:8px}
+.new-badge{font-size:8px;background:var(--color-background-warning);color:var(--color-text-warning);padding:2px 7px;border-radius:10px;font-weight:500}
+.desc{font-size:11px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:1rem}
+</style>
+
+<h2 class="sr-only">Missing wireframes audit — Musasa Hills Lodge app</h2>
+
+<p class="sh">Missing group A — settings & system admin (no home in any existing screen)</p>
+<p class="desc">These screens all live under a new "Settings" entry point — either a 6th tab icon or an admin-only gear icon in the header. They have zero representation in the current wireframe set.</p>
+
+<div class="grid">
+
+  <!-- S1 Global settings hub -->
+  <div>
+    <div class="lbl">S1 · Settings hub (admin only)</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span class="pht">ADMIN SETTINGS</span><span class="new-badge">NEW</span></div>
+      <div class="pc">
+        <div class="psec">Property</div>
+        <div class="card" style="margin-top:4px">
+          <div class="pr"><span class="pl">Lodge name & logo</span><span style="font-size:8px;color:var(--color-text-info)">Edit ›</span></div>
+          <div class="pr"><span class="pl">Room names & types</span><span style="font-size:8px;color:var(--color-text-info)">Edit ›</span></div>
+          <div class="pr"><span class="pl">Room base photos</span><span style="font-size:8px;color:var(--color-text-info)">Edit ›</span></div>
+        </div>
+        <div class="psec" style="margin-top:5px">Staff & access</div>
+        <div class="card" style="margin-top:4px">
+          <div class="pr"><span class="pl">Manage staff accounts</span><span style="font-size:8px;color:var(--color-text-info)">Edit ›</span></div>
+          <div class="pr"><span class="pl">Role permissions</span><span style="font-size:8px;color:var(--color-text-info)">Edit ›</span></div>
+          <div class="pr"><span class="pl">Audit trail / action log</span><span style="font-size:8px;color:var(--color-text-info)">View ›</span></div>
+        </div>
+        <div class="psec" style="margin-top:5px">Notifications</div>
+        <div class="card" style="margin-top:4px">
+          <div class="pr"><span class="pl">WhatsApp bridge config</span><span style="font-size:8px;color:var(--color-text-info)">Edit ›</span></div>
+          <div class="pr"><span class="pl">Notification log</span><span style="font-size:8px;color:var(--color-text-info)">View ›</span></div>
+        </div>
+        <div class="psec" style="margin-top:5px">System</div>
+        <div class="card" style="margin-top:4px">
+          <div class="pr"><span class="pl">Network / server IP</span><span style="font-size:8px;color:var(--color-text-info)">Edit ›</span></div>
+          <div class="pr"><span class="pl">Database backup</span><span style="font-size:8px;color:var(--color-text-info)">Manage ›</span></div>
+          <div class="pr"><span class="pl">App version</span><span style="font-size:8px;color:var(--color-text-secondary)">v1.0.0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2 Room config editor -->
+  <div>
+    <div class="lbl">S2 · Room name & type editor</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Settings</span><span class="pht">ROOM CONFIGURATION</span></div>
+      <div class="pc">
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:6px">Edit display names, room type labels, and assign photos. Changes apply immediately across all screens.</div>
+        <div class="card">
+          <div style="font-size:8.5px;font-weight:500;margin-bottom:4px">Room 1</div>
+          <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Display name</div>
+          <div class="pi">The Acacia Suite</div>
+          <div style="font-size:8px;color:var(--color-text-secondary);margin:4px 0 2px">Room type</div>
+          <div class="pi" style="display:flex;align-items:center">Luxury Double ▾</div>
+          <div style="font-size:8px;color:var(--color-text-secondary);margin:4px 0 2px">Photo</div>
+          <div style="border:0.5px dashed var(--color-border-secondary);border-radius:4px;padding:8px;text-align:center;font-size:7.5px;color:var(--color-text-tertiary);margin-top:2px">room_1.jpg · tap to replace</div>
+        </div>
+        <div class="card">
+          <div style="font-size:8.5px;font-weight:500;margin-bottom:4px">Room 2</div>
+          <div class="pi">The Msasa Hideaway</div>
+          <div class="pi" style="display:flex;align-items:center;margin-top:3px">Luxury Double ▾</div>
+        </div>
+        <div class="pb pbp" style="margin-top:2px">Save all room configs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 Staff account manager -->
+  <div>
+    <div class="lbl">S3 · Staff accounts & roles</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Settings</span><span class="pht">STAFF ACCOUNTS</span></div>
+      <div class="pc">
+        <div class="pb pbp" style="margin-bottom:8px">+ Add staff member</div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:8.5px;font-weight:500">Samuel Moyo</div><div style="font-size:7.5px;color:var(--color-text-secondary)">Driver · PIN: ••••</div></div>
+            <span class="tag tag-b">Driver</span>
+          </div>
+          <div style="display:flex;gap:3px;margin-top:4px"><div class="pb" style="flex:1;margin:0">Edit</div><div class="pb pbd" style="flex:1;margin:0">Remove</div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:8.5px;font-weight:500">Grace Dube</div><div style="font-size:7.5px;color:var(--color-text-secondary)">Cleaner · PIN: ••••</div></div>
+            <span class="tag tag-g">Cleaner</span>
+          </div>
+          <div style="display:flex;gap:3px;margin-top:4px"><div class="pb" style="flex:1;margin:0">Edit</div><div class="pb pbd" style="flex:1;margin:0">Remove</div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:8.5px;font-weight:500">Thabo Nkosi</div><div style="font-size:7.5px;color:var(--color-text-secondary)">Admin · Full access</div></div>
+            <span class="tag" style="background:#f3e8ff;color:#6b21a8">Admin</span>
+          </div>
+          <div style="display:flex;gap:3px;margin-top:4px"><div class="pb" style="flex:1;margin:0">Edit</div><div class="pb" style="flex:1;margin:0;opacity:0.3">Remove</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4 WhatsApp bridge config -->
+  <div>
+    <div class="lbl">S4 · WhatsApp notification config</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Settings</span><span class="pht">WHATSAPP BRIDGE</span></div>
+      <div class="pc">
+        <div class="ab ai" style="margin-bottom:6px">Powered by Twilio / Meta API. Enter your credentials to activate auto-notifications.</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">API key</div>
+        <div class="pi" style="font-family:monospace;letter-spacing:1px">SK••••••••••••••••</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin:4px 0 2px">Sender number</div>
+        <div class="pi">+263 77 000 0000</div>
+        <div class="psec" style="margin-top:6px">Auto-trigger events</div>
+        <div class="ci" style="margin-top:4px"><div class="chk chkd"></div><span>Booking confirmation sent</span></div>
+        <div class="ci"><div class="chk chkd"></div><span>Deposit received</span></div>
+        <div class="ci"><div class="chk chkd"></div><span>Pre-arrival form link (48h before)</span></div>
+        <div class="ci"><div class="chk chkd"></div><span>Gate access code on check-in</span></div>
+        <div class="ci"><div class="chk"></div><span>Transport dispatch ETA</span></div>
+        <div class="ci"><div class="chk"></div><span>Checkout receipt</span></div>
+        <div class="pb pbp" style="margin-top:8px">Save & test connection</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S5 Notification log -->
+  <div>
+    <div class="lbl">S5 · WhatsApp notification log</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Settings</span><span class="pht">NOTIFICATION LOG</span></div>
+      <div class="pc">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px"><span style="font-size:8.5px;font-weight:500">Booking confirmation</span><span class="tag tag-g">SENT</span></div>
+          <div class="pr"><span class="pl">To</span><span>M. Ndlovu +263 77…</span></div>
+          <div class="pr"><span class="pl">Time</span><span>May 23 · 10:15</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);margin-top:3px;line-height:1.4;">"Your booking at Musasa Hills is confirmed for Jun 12…"</div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px"><span style="font-size:8.5px;font-weight:500">Pre-arrival form</span><span class="tag tag-g">SENT</span></div>
+          <div class="pr"><span class="pl">To</span><span>J. Smith +263 71…</span></div>
+          <div class="pr"><span class="pl">Time</span><span>May 22 · 09:00</span></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px"><span style="font-size:8.5px;font-weight:500">Gate access code</span><span class="tag tag-r">FAILED</span></div>
+          <div class="pr"><span class="pl">To</span><span>P. Khumalo +263…</span></div>
+          <div class="pr"><span class="pl">Error</span><span style="color:#dc2626;font-size:8px">Invalid number</span></div>
+          <div class="pb" style="margin-top:3px">Retry send</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6 Audit trail -->
+  <div>
+    <div class="lbl">S6 · Staff audit trail / action log</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Settings</span><span class="pht">AUDIT TRAIL</span></div>
+      <div class="pc">
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:6px">Every action logged with staff name, timestamp, and device.</div>
+        <div class="card">
+          <div style="font-size:8.5px;font-weight:500;margin-bottom:2px">Price changed · $120 → $135</div>
+          <div class="pr"><span class="pl">By</span><span>Thabo (Admin)</span></div>
+          <div class="pr"><span class="pl">Time</span><span>May 23 · 09:04</span></div>
+          <div class="pr"><span class="pl">Device</span><span>Desk PC</span></div>
+        </div>
+        <div class="card">
+          <div style="font-size:8.5px;font-weight:500;margin-bottom:2px">Room 1 marked clean</div>
+          <div class="pr"><span class="pl">By</span><span>Grace (Cleaner)</span></div>
+          <div class="pr"><span class="pl">Time</span><span>May 23 · 08:47</span></div>
+          <div class="pr"><span class="pl">Device</span><span>Clean tablet</span></div>
+        </div>
+        <div class="card">
+          <div style="font-size:8.5px;font-weight:500;margin-bottom:2px">Tab charge posted · $10</div>
+          <div class="pr"><span class="pl">By</span><span>Thabo (Admin)</span></div>
+          <div class="pr"><span class="pl">Booking</span><span>J. Smith · Rm 1</span></div>
+          <div class="pr"><span class="pl">Time</span><span>May 23 · 08:30</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p class="sh">Missing group B — guest profiles & history (entirely absent from spec wireframes)</p>
+<p class="desc">The spec mentions flagging guest violations to "guest history" but there is no screen to view, search, or manage guest records. This is also the logical home for the pre-arrival form responses and dietary preferences before check-in.</p>
+
+<div class="grid">
+
+  <!-- G1 Guest search -->
+  <div>
+    <div class="lbl">G1 · Guest search & directory</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span class="pht">GUEST DIRECTORY</span><span class="new-badge">NEW</span></div>
+      <div class="pc">
+        <div class="pi" style="display:flex;align-items:center;gap:4px;margin-bottom:8px"><img src="assets/icons/search.svg" class="icon" width="14" height="14" alt="" aria-hidden="true"> Search by name or booking ID…</div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:8.5px;font-weight:500">J. Smith</div><div style="font-size:7.5px;color:var(--color-text-secondary)">3 stays · last May 2026</div></div>
+            <span class="tag tag-g">Clean</span>
+          </div>
+          <div class="pb" style="margin-top:4px">View profile ›</div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:8.5px;font-weight:500">T. Phiri</div><div style="font-size:7.5px;color:var(--color-text-secondary)">1 stay · policy violation</div></div>
+            <span class="tag tag-r">Flagged</span>
+          </div>
+          <div class="pb pbd" style="margin-top:4px">View profile ›</div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:8.5px;font-weight:500">M. Ndlovu</div><div style="font-size:7.5px;color:var(--color-text-secondary)">Upcoming · Jun 12</div></div>
+            <span class="tag tag-b">Incoming</span>
+          </div>
+          <div class="pb" style="margin-top:4px">View profile ›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- G2 Guest profile -->
+  <div>
+    <div class="lbl">G2 · Guest profile & stay history</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Guests</span><span class="pht">GUEST PROFILE</span></div>
+      <div class="pc">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--color-background-info);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--color-text-info);flex-shrink:0">JS</div>
+          <div><div style="font-size:9.5px;font-weight:500">J. Smith</div><div style="font-size:7.5px;color:var(--color-text-secondary)">+263 77 123 4567</div></div>
+        </div>
+        <div class="psec">Preferences (from pre-arrival forms)</div>
+        <div class="pr" style="margin-top:3px"><span class="pl">Dietary</span><span>Vegetarian</span></div>
+        <div class="pr"><span class="pl">Preferred room temp</span><span>Cool</span></div>
+        <div class="pr"><span class="pl">Special notes</span><span>Anniversary trip</span></div>
+        <div class="psec" style="margin-top:5px">Stay history</div>
+        <div class="card" style="margin-top:4px">
+          <div class="pr"><span class="pl">May 17–19 2026</span><span>Room 1 · $285</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary)">Status: Checked out ✓</div>
+        </div>
+        <div class="card">
+          <div class="pr"><span class="pl">Dec 10–14 2025</span><span>Room 2 · $480</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary)">Status: Checked out ✓</div>
+        </div>
+        <div class="psec" style="margin-top:5px">Policy violations</div>
+        <div style="font-size:8px;color:var(--color-text-success);margin-top:3px">✓ None on record</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- G3 Pre-arrival responses -->
+  <div>
+    <div class="lbl">G3 · Pre-arrival responses viewer (staff side)</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Guests</span><span class="pht">PRE-ARRIVAL BRIEF</span></div>
+      <div class="pc">
+        <div style="font-size:8.5px;font-weight:500;margin-bottom:1px">M. Ndlovu · Room 2</div>
+        <div style="font-size:7.5px;color:var(--color-text-secondary);margin-bottom:6px">Arriving Jun 12 · form completed May 23</div>
+        <div class="ab as" style="margin-bottom:6px">Form received ✓ — shared with kitchen</div>
+        <div class="psec">Guest responses</div>
+        <div class="pr" style="margin-top:3px"><span class="pl">Dietary restrictions</span><span>None</span></div>
+        <div class="pr"><span class="pl">Arrival time (ETA)</span><span>14:00</span></div>
+        <div class="pr"><span class="pl">Special requests</span><span style="font-size:7.5px;text-align:right;max-width:80px">Extra pillows, quiet room preferred</span></div>
+        <div class="psec" style="margin-top:6px">Forwarded to</div>
+        <div class="ci" style="margin-top:3px"><div class="chk chkd"></div><span>Kitchen (dietary noted)</span></div>
+        <div class="ci"><div class="chk chkd"></div><span>Housekeeping (room setup)</span></div>
+        <div class="ci"><div class="chk"></div><span>Driver (airport pickup)</span></div>
+        <div class="pb pbp" style="margin-top:6px">Forward to driver</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p class="sh">Missing group C — operational flows with no dedicated UI state</p>
+<p class="desc">These were described in the spec as features but the actual trigger screen, alert state, or detail view was never drawn.</p>
+
+<div class="grid">
+
+  <!-- O1 Deep clean alert -->
+  <div>
+    <div class="lbl">O1 · Deep clean auto-trigger alert</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span class="pht">DEEP CLEAN REQUIRED</span><span class="new-badge">NEW</span></div>
+      <div class="pc" style="text-align:center;padding:12px 8px">
+        <div style="font-size:20px;margin-bottom:6px">🧹</div>
+        <div style="font-size:9px;font-weight:500;margin-bottom:4px">Room 3 · deep clean triggered</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:8px;line-height:1.5">This room has completed 5 consecutive bookings since its last deep clean. A full reset is required before the next check-in.</div>
+        <div style="width:100%;text-align:left">
+          <div class="pr"><span class="pl">Last deep clean</span><span>Apr 10 2026</span></div>
+          <div class="pr"><span class="pl">Bookings since</span><span style="color:#dc2626;font-weight:500">5 / 5</span></div>
+          <div class="pr"><span class="pl">Next check-in</span><span style="color:#d97706">May 25 (2 days)</span></div>
+        </div>
+        <div class="ab aw" style="width:100%;text-align:left;margin-top:4px">Room cannot be marked Vacant Clean until deep clean is logged.</div>
+        <div class="pb pbw" style="margin-top:6px">Schedule deep clean now</div>
+        <div class="pb" style="margin-top:3px">Remind me tomorrow</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O2 Linen wear tracking -->
+  <div>
+    <div class="lbl">O2 · Linen & asset wear tracking</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Housekeeping</span><span class="pht">LINEN & ASSET WEAR</span></div>
+      <div class="pc">
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:6px">Track wash cycles per item per room. Flag for replacement when threshold reached.</div>
+        <div class="card">
+          <div style="font-size:8.5px;font-weight:500;margin-bottom:4px">Room 1 · linen inventory</div>
+          <div class="pr"><span class="pl">Bath sheets (×4)</span><span class="tag" style="background:#fef3c7;color:#92400e">42 washes — replace soon</span></div>
+          <div class="pr"><span class="pl">Pillow slips (×4)</span><span class="tag tag-g">18 washes — good</span></div>
+          <div class="pr"><span class="pl">Duvet cover</span><span class="tag tag-r">61 washes — replace</span></div>
+          <div class="pr"><span class="pl">Bath mats (×2)</span><span class="tag tag-g">9 washes — good</span></div>
+          <div class="pb pbd" style="margin-top:5px">Log replacement for duvet cover</div>
+        </div>
+        <div class="card">
+          <div style="font-size:8.5px;font-weight:500;margin-bottom:4px">Room 2 · linen inventory</div>
+          <div class="pr"><span class="pl">Bath sheets (×4)</span><span class="tag tag-g">12 washes — good</span></div>
+          <div class="pr"><span class="pl">Duvet cover</span><span class="tag tag-g">31 washes — ok</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O3 Recipe costing -->
+  <div>
+    <div class="lbl">O3 · Recipe costing calculator</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Stock</span><span class="pht">RECIPE COSTING</span></div>
+      <div class="pc">
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:6px">Link ingredient costs to menu prices. Check margin health as supplier prices change.</div>
+        <div class="pi" style="display:flex;align-items:center;margin-bottom:6px">Recipe: Full English Breakfast ▾</div>
+        <div class="psec">Ingredients (per serving)</div>
+        <div class="pr" style="margin-top:3px"><span class="pl">Eggs (×2)</span><span>$0.40</span></div>
+        <div class="pr"><span class="pl">Bacon (80g)</span><span>$1.20</span></div>
+        <div class="pr"><span class="pl">Tomatoes (×1)</span><span>$0.30</span></div>
+        <div class="pr"><span class="pl">Toast (×2)</span><span>$0.20</span></div>
+        <div class="pr"><span class="pl">Oil & seasoning</span><span>$0.15</span></div>
+        <hr class="pdiv">
+        <div class="pr"><span class="pl">Total ingredient cost</span><span class="pv">$2.25</span></div>
+        <div class="pr"><span class="pl">Menu sell price</span><span class="pv" style="color:var(--color-text-info)">$12.00</span></div>
+        <div class="pr"><span class="pl">Gross margin</span><span style="color:var(--color-text-success);font-weight:500">81.2%</span></div>
+        <div class="ab as" style="margin-top:4px">Healthy margin ✓</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O4 Daily meal count -->
+  <div>
+    <div class="lbl">O4 · Daily meal count dashboard (chef view)</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span class="pht">TODAY'S MEAL COUNTS</span><span class="new-badge">NEW</span></div>
+      <div class="pc">
+        <div style="font-size:8.5px;font-weight:500;margin-bottom:1px">May 23, 2026</div>
+        <div style="font-size:7.5px;color:var(--color-text-secondary);margin-bottom:8px">Based on 4 occupied rooms + dietary preferences</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:8px">
+          <div style="background:var(--color-background-secondary);border-radius:5px;padding:6px;text-align:center"><div style="font-size:7px;color:var(--color-text-secondary)">Breakfasts</div><div style="font-size:14px;font-weight:500">6</div></div>
+          <div style="background:var(--color-background-secondary);border-radius:5px;padding:6px;text-align:center"><div style="font-size:7px;color:var(--color-text-secondary)">Lunches</div><div style="font-size:14px;font-weight:500">4</div></div>
+          <div style="background:var(--color-background-secondary);border-radius:5px;padding:6px;text-align:center"><div style="font-size:7px;color:var(--color-text-secondary)">Dinners</div><div style="font-size:14px;font-weight:500">5</div></div>
+        </div>
+        <div class="psec">Dietary flags</div>
+        <div class="pr" style="margin-top:3px"><span class="pl">Vegetarian meals</span><span class="tag tag-g">×2</span></div>
+        <div class="pr"><span class="pl">Allergies noted</span><span class="tag tag-r">×1 (nuts)</span></div>
+        <div class="pr"><span class="pl">Pre-orders pending</span><span class="tag tag-y">×1 (Rm 3)</span></div>
+        <div class="psec" style="margin-top:5px">Check-ins/outs affecting counts</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-top:3px;line-height:1.5">Rm 1 checks out 11:00 — no dinner.<br>Rm 5 checks in 15:00 — dinner included.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O5 Local activities desk -->
+  <div>
+    <div class="lbl">O5 · Local activity / tour booking desk</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span class="pht">ACTIVITY DESK</span><span class="new-badge">NEW</span></div>
+      <div class="pc">
+        <div class="pb pbp" style="margin-bottom:8px">+ Add new activity listing</div>
+        <div class="card">
+          <div style="font-size:8.5px;font-weight:500;margin-bottom:2px">Matobo Hills Day Tour</div>
+          <div class="pr"><span class="pl">Provider</span><span>Safari Trails Co.</span></div>
+          <div class="pr"><span class="pl">Price per person</span><span>$85.00</span></div>
+          <div class="pr"><span class="pl">Commission</span><span style="color:var(--color-text-success)">$12.75 (15%)</span></div>
+          <div style="display:flex;gap:3px;margin-top:4px"><div class="pb" style="flex:1;margin:0">Edit</div><div class="pb pbp" style="flex:1;margin:0">Book for guest</div></div>
+        </div>
+        <div class="card">
+          <div style="font-size:8.5px;font-weight:500;margin-bottom:2px">City Heritage Walking Tour</div>
+          <div class="pr"><span class="pl">Price per person</span><span>$35.00</span></div>
+          <div class="pr"><span class="pl">Commission</span><span style="color:var(--color-text-success)">$5.25 (15%)</span></div>
+          <div style="display:flex;gap:3px;margin-top:4px"><div class="pb" style="flex:1;margin:0">Edit</div><div class="pb pbp" style="flex:1;margin:0">Book for guest</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O6 Activity booking confirmation -->
+  <div>
+    <div class="lbl">O6 · Book activity for guest</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Activities</span><span class="pht">BOOK ACTIVITY</span></div>
+      <div class="pc">
+        <div style="font-size:8.5px;font-weight:500;margin-bottom:1px">Matobo Hills Day Tour</div>
+        <div style="font-size:7.5px;color:var(--color-text-secondary);margin-bottom:6px">Safari Trails Co. · $85.00 per person</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Assign to room</div>
+        <div class="pi" style="display:flex;align-items:center;margin-bottom:4px">Room 2 · M. Ndlovu ▾</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Date of activity</div>
+        <div class="pi" style="margin-bottom:4px">2026-06-13</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Participants</div>
+        <div style="display:flex;align-items:center;gap:4px;margin-bottom:6px">
+          <div style="width:16px;height:16px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px">−</div>
+          <span style="font-weight:500;min-width:20px;text-align:center">2</span>
+          <div style="width:16px;height:16px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px">+</div>
+        </div>
+        <hr class="pdiv">
+        <div class="pr"><span class="pl">Activity cost (×2)</span><span>$170.00</span></div>
+        <div class="pr"><span class="pl">Commission earned</span><span style="color:var(--color-text-success)">$25.50</span></div>
+        <div class="pb pbp" style="margin-top:6px">Confirm & post to guest tab</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p class="sh">Missing group D — receipt & document outputs</p>
+<p class="desc">The checkout flow closes a tab but there is no shareable document — no screen covers what is sent or printed to the guest as a formal receipt, or what the invoice looks like when emailed/WhatsApp'd.</p>
+
+<div class="grid">
+
+  <!-- R1 Guest receipt -->
+  <div>
+    <div class="lbl">R1 · Shareable guest receipt (post-checkout)</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Checkout</span><span class="pht">GUEST RECEIPT</span></div>
+      <div class="pc">
+        <div style="text-align:center;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:8px;margin-bottom:8px">
+          <div style="font-size:10px;font-weight:500">Musasa Hills Lodge</div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary)">Receipt #INV-2026-0042</div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary)">May 17–19 2026 · Room 1</div>
+        </div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:1px">Guest</div>
+        <div style="font-size:8.5px;font-weight:500;margin-bottom:6px">J. Smith</div>
+        <div class="pr"><span class="pl">2× Nights @ $120</span><span>$240.00</span></div>
+        <div class="pr"><span class="pl">Transport — Zone 1</span><span>$20.00</span></div>
+        <div class="pr"><span class="pl">Express Refresh</span><span>$15.00</span></div>
+        <div class="pr"><span class="pl">Bar charges</span><span>$10.00</span></div>
+        <hr class="pdiv">
+        <div class="ptot"><span>Total paid</span><span style="color:var(--color-text-success)">$285.00 ✓</span></div>
+        <div class="pr" style="margin-top:4px"><span class="pl">Payment method</span><span>Card</span></div>
+        <div style="display:flex;gap:3px;margin-top:8px">
+          <div class="pb pbp" style="flex:1;margin:0">Send via WhatsApp</div>
+          <div class="pb" style="flex:1;margin:0">Export PDF</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R2 Wedding invoice -->
+  <div>
+    <div class="lbl">R2 · Wedding / event invoice</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Events</span><span class="pht">EVENT INVOICE</span></div>
+      <div class="pc">
+        <div style="text-align:center;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:6px;margin-bottom:6px">
+          <div style="font-size:10px;font-weight:500">Musasa Hills Lodge</div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary)">Event Invoice #EVT-2026-001</div>
+        </div>
+        <div class="pr"><span class="pl">Event</span><span>Chitate Wedding</span></div>
+        <div class="pr"><span class="pl">Date</span><span>Oct 10–11 2026</span></div>
+        <div class="pr"><span class="pl">Guests</span><span>75</span></div>
+        <hr class="pdiv">
+        <div class="pr"><span class="pl">Venue hire</span><span>$1,500.00</span></div>
+        <div class="pr"><span class="pl">6 rooms × 2 nights</span><span>$1,440.00</span></div>
+        <div class="pr"><span class="pl">F&B package</span><span>$2,625.00</span></div>
+        <hr class="pdiv">
+        <div class="ptot"><span>Gross total</span><span>$5,565.00</span></div>
+        <div class="pr" style="margin-top:3px"><span class="pl">Deposit paid (50%)</span><span style="color:var(--color-text-success)">$2,782.50</span></div>
+        <div class="pr"><span class="pl">Balance due</span><span style="color:#dc2626;font-weight:500">$2,782.50</span></div>
+        <div style="display:flex;gap:3px;margin-top:8px">
+          <div class="pb pbp" style="flex:1;margin:0">Send via WhatsApp</div>
+          <div class="pb" style="flex:1;margin:0">Export PDF</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R3 Database backup management -->
+  <div>
+    <div class="lbl">R3 · Database backup manager</div>
+    <div class="phone">
+      <div class="ps"><span>9:41</span><span><span class="sdot dg"></span>OK</span></div>
+      <div class="ph"><span style="font-size:8.5px;color:var(--color-text-info)">‹ Settings</span><span class="pht">DATABASE BACKUPS</span></div>
+      <div class="pc">
+        <div class="ab ai" style="margin-bottom:6px">Backups saved to local disk. Copy to USB drive weekly for offsite safety.</div>
+        <div class="pb pbp" style="margin-bottom:8px">Run manual backup now</div>
+        <div class="psec">Auto-backup log</div>
+        <div class="card" style="margin-top:4px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px"><span style="font-size:8.5px;font-weight:500">lodge_2026-05-23.json</span><span class="tag tag-g">OK</span></div>
+          <div class="pr"><span class="pl">Size</span><span>142 KB</span></div>
+          <div class="pr"><span class="pl">Triggered by</span><span>Night audit</span></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px"><span style="font-size:8.5px;font-weight:500">lodge_2026-05-22.json</span><span class="tag tag-g">OK</span></div>
+          <div class="pr"><span class="pl">Size</span><span>138 KB</span></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px"><span style="font-size:8.5px;font-weight:500">lodge_2026-05-21.json</span><span class="tag tag-r">CORRUPT</span></div>
+          <div class="pr"><span class="pl">Error</span><span style="color:#dc2626;font-size:8px">Write interrupted</span></div>
+          <div class="pb pbd" style="margin-top:3px">Delete corrupt file</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

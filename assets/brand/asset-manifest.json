@@ -1,0 +1,68 @@
+{
+  "brand": "Musasa Hills",
+  "version": "1.0.0",
+  "updated_at": "2026-05-24",
+  "colors": {
+    "white": "#FFFFFF",
+    "gold": "#B6964D",
+    "green": "#2A5D3A",
+    "light_grey_25": "rgba(232,232,232,0.25)"
+  },
+  "assets": [
+    {
+      "path": "assets/brand/logo-master.png",
+      "type": "logo",
+      "status": "ready"
+    },
+    {
+      "path": "assets/brand/logo-master.svg",
+      "type": "logo",
+      "status": "pending"
+    },
+    {
+      "path": "assets/images/musasa-hills-logo.png",
+      "type": "runtime-logo",
+      "status": "ready"
+    },
+    {
+      "path": "assets/brand/icons/icon-192.png",
+      "type": "app-icon",
+      "status": "ready"
+    },
+    {
+      "path": "assets/brand/icons/icon-512.png",
+      "type": "app-icon",
+      "status": "ready"
+    },
+    {
+      "path": "assets/brand/splash/apple-launch-1179x2556.png",
+      "type": "splash",
+      "status": "pending"
+    },
+    {
+      "path": "public/manifest.json",
+      "type": "pwa-manifest",
+      "status": "ready"
+    },
+    {
+      "path": "public/favicon-32.png",
+      "type": "favicon",
+      "status": "ready"
+    },
+    {
+      "path": "public/apple-touch-icon.png",
+      "type": "apple-touch-icon",
+      "status": "ready"
+    },
+    {
+      "path": "public/offline.html",
+      "type": "offline-fallback",
+      "status": "ready"
+    },
+    {
+      "path": "sw.js",
+      "type": "service-worker",
+      "status": "ready"
+    }
+  ]
+}

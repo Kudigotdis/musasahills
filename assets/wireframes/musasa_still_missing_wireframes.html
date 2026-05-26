@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Musasa Hills Lodge — Still Missing Wireframes (Critical Gaps)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #f5f7fb;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    :root {
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f8fafc;
+      --color-background-tertiary: #f1f5f9;
+      --color-border-primary: #e2e8f0;
+      --color-border-secondary: #cbd5e1;
+      --color-border-tertiary: #e2e8f0;
+      --color-text-primary: #0f172a;
+      --color-text-secondary: #475569;
+      --color-text-tertiary: #94a3b8;
+      --color-text-info: #2563eb;
+      --color-background-info: #eff6ff;
+      --color-text-success: #16a34a;
+      --color-background-success: #dcfce7;
+      --color-text-warning: #d97706;
+      --color-background-warning: #fef3c7;
+      --color-text-danger: #dc2626;
+      --color-background-danger: #fee2e2;
+    }
+    .sh {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      margin: 2rem 0 1rem;
+      display: inline-block;
+    }
+    .desc {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--color-text-info);
+      padding-left: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .phone {
+      width: 100%;
+      background: var(--color-background-secondary);
+      border-radius: 24px;
+      border: 1px solid var(--color-border-secondary);
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+    .ps {
+      background: var(--color-background-tertiary);
+      font-size: 8px;
+      color: var(--color-text-tertiary);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+    }
+    .ph {
+      background: var(--color-background-primary);
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pht {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+    .pc {
+      min-height: 260px;
+      background: var(--color-background-primary);
+      padding: 8px;
+      font-size: 9px;
+      line-height: 1.45;
+    }
+    .pr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+      font-size: 8.5px;
+    }
+    .pl { color: var(--color-text-secondary); }
+    .pv { font-weight: 500; color: var(--color-text-primary); }
+    .psec {
+      font-size: 7.5px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      padding: 6px 0 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .pb {
+      background: var(--color-background-secondary);
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-size: 8px;
+      text-align: center;
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      color: var(--color-text-primary);
+      font-weight: 500;
+      cursor: default;
+    }
+    .pbp { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; }
+    .pbd { background: var(--color-background-danger); color: var(--color-text-danger); border-color: transparent; }
+    .pbw { background: var(--color-background-warning); color: var(--color-text-warning); border-color: transparent; }
+    .pbs { background: var(--color-background-success); color: var(--color-text-success); border-color: transparent; }
+    .pi {
+      background: var(--color-background-secondary);
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 8px;
+      width: 100%;
+      margin-top: 4px;
+      color: var(--color-text-primary);
+    }
+    .pdiv { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 6px 0; }
+    .ptot {
+      font-weight: 600;
+      font-size: 9.5px;
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0 0;
+    }
+    .tag {
+      font-size: 7px;
+      padding: 2px 6px;
+      border-radius: 20px;
+      font-weight: 500;
+      background: var(--color-background-secondary);
+      color: var(--color-text-secondary);
+    }
+    .tag-g { background: #dcfce7; color: #15803d; }
+    .tag-r { background: #fee2e2; color: #b91c1c; }
+    .tag-b { background: #dbeafe; color: #1e40af; }
+    .tag-y { background: #fef3c7; color: #b45309; }
+    .card {
+      border: 0.5px solid var(--color-border-tertiary);
+      border-radius: 8px;
+      padding: 6px;
+      margin-bottom: 8px;
+      background: var(--color-background-primary);
+    }
+    .ci {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 0;
+      font-size: 8px;
+    }
+    .chk {
+      width: 10px;
+      height: 10px;
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 2px;
+      background: var(--color-background-primary);
+    }
+    .chkd { background: var(--color-text-info); border-color: var(--color-text-info); }
+    .ab {
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 8px;
+      margin: 5px 0;
+    }
+    .ai { background: var(--color-background-info); color: var(--color-text-info); }
+    .aw { background: var(--color-background-warning); color: var(--color-text-warning); }
+    .ae { background: var(--color-background-danger); color: var(--color-text-danger); }
+    .as { background: var(--color-background-success); color: var(--color-text-success); }
+    .sdot { width: 6px; height: 6px; border-radius: 10px; display: inline-block; margin-right: 4px; }
+    .dg { background: #22c55e; }
+    .da { background: #f59e0b; }
+    .dr { background: #ef4444; }
+    .counter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 5px 0;
+      font-size: 8.5px;
+    }
+    .counter-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .c-btn {
+      width: 18px; height: 18px;
+      background: var(--color-background-secondary);
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    hr { margin: 6px 0; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; }
+    .new-badge {
+      font-size: 8px;
+      background: var(--color-background-warning);
+      color: var(--color-text-warning);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2 style="margin-bottom: 0.5rem;">🧩 Musasa Hills Lodge — Still Missing Wireframes</h2>
+  <p class="desc">Critical workflows not present in any previous wireframe set. Each screen is required for full operational readiness in a live lodge environment.</p>
+
+  <!-- GROUP CRITICAL 1: No-show, Room move, Folio split -->
+  <div class="sh">🚨 CRITICAL — Guest & Reservation Operations</div>
+  <div class="grid">
+    <!-- No-show processing -->
+    <div><div class="lbl">NS1 · No‑show enforcement</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">NO‑SHOW</span><span class="new-badge">MISSING</span></div><div class="pc"><div><strong>J. Smith · Room 1</strong><br><span style="font-size:7px">Check‑in: May 23 (expired)</span></div><div class="ab ae" style="margin:6px 0">Guest did not arrive, no cancellation.</div><div class="pr"><span class="pl">Deposit paid</span><span>$145.00</span></div><div class="pr"><span class="pl">No‑show charge (100%)</span><span class="pv">$145.00</span></div><div class="ci"><div class="chk chkd"></div><span>Mark as no‑show & retain deposit</span></div><div class="ci"><div class="chk"></div><span>Send no‑show notification to guest</span></div><div class="pb pbd" style="margin-top:8px">⏻ Confirm no‑show & release room</div></div></div></div>
+
+    <!-- Room move / transfer -->
+    <div><div class="lbl">RM1 · Room move / upgrade</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">MOVE ROOM</span><span class="new-badge">MISSING</span></div><div class="pc"><div><strong>M. Ndlovu</strong><br><span style="font-size:7px">Current: Room 2 · Luxury Double</span></div><div class="psec" style="margin-top:4px">Target room</div><div class="pi" style="display:flex;justify-content:space-between"><span>Room 1 · Acacia Suite</span><span>+$30/night</span></div><div class="ab ai" style="font-size:7px">Upgrade fee: $90 for 3 nights</div><div class="pr"><span class="pl">Original total</span><span>$360</span></div><div class="pr"><span class="pl">New total</span><span class="pv">$450</span></div><div class="ci"><div class="chk chkd"></div><span>Adjust guest tab automatically</span></div><div class="pb pbp">Confirm move & update records</div></div></div></div>
+
+    <!-- Folio splitting -->
+    <div><div class="lbl">FS1 · Split bill (folio splitting)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">SPLIT FOLIO</span><span class="new-badge">MISSING</span></div><div class="pc"><div><strong>Room 2</strong> · 2 guests</div><div class="card"><div class="pr"><span>Accommodation</span><span>$360</span></div><div class="pr"><span>Transport</span><span>$40</span></div><div class="pr"><span>Bar charges</span><span>$28</span></div></div><div class="psec">Allocate charges</div><div class="ci"><div class="chk chkd"></div><span>Guest A (M. Ndlovu) — $220</span></div><div class="ci"><div class="chk chkd"></div><span>Guest B (T. Dube) — $208</span></div><div class="pb pbp">Generate split invoices</div></div></div></div>
+  </div>
+
+  <!-- GROUP CRITICAL 2: Deposits, taxes, payments -->
+  <div class="sh">💰 CRITICAL — Finance & Tax Configuration</div>
+  <div class="grid">
+    <!-- Multiple deposits -->
+    <div><div class="lbl">DP1 · Multiple deposit / payment plan</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">PAYMENT PLAN</span><span class="new-badge">MISSING</span></div><div class="pc"><div><strong>Chitate Wedding</strong> · $5,565 total</div><div class="pr"><span>Deposit 1 (May 1)</span><span class="pbs">$1,500 ✓</span></div><div class="pr"><span>Deposit 2 (Jun 15)</span><span class="pv">$1,500</span></div><div class="pr"><span>Deposit 3 (Aug 1)</span><span>$1,282.50</span></div><div class="pr"><span>Balance due</span><span class="pv">$1,282.50</span></div><div class="pi" style="margin-top:4px">+ Add another installment</div><div class="pb pbp">Record partial payment</div></div></div></div>
+
+    <!-- Tax configuration -->
+    <div><div class="lbl">TX1 · Tax & levy settings</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">TAX CONFIG</span><span class="new-badge">MISSING</span></div><div class="pc"><div class="card"><div class="pr"><span>VAT (Zimbabwe)</span><div class="pi" style="width:60px;margin:0;text-align:center">15%</div></div><div class="pr"><span>Tourism levy</span><div class="pi" style="width:60px;margin:0;text-align:center">2%</div></div><div class="pr"><span>Service charge</span><div class="pi" style="width:60px;margin:0;text-align:center">10%</div></div></div><div class="ci"><div class="chk chkd"></div><span>Apply taxes to accommodation</span></div><div class="ci"><div class="chk"></div><span>Apply taxes to F&B</span></div><div class="pb pbp">Save tax rules</div></div></div></div>
+
+    <!-- Channel manager integration -->
+    <div><div class="lbl">CM1 · OTA channel manager</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">CHANNEL MANAGER</span><span class="new-badge">MISSING</span></div><div class="pc"><div class="pi">Booking.com · API key: ••••</div><div class="pi">Expedia · not connected</div><div class="pr"><span>Last sync</span><span>May 23, 08:00</span></div><div class="ci"><div class="chk chkd"></div><span>Auto push rate updates</span></div><div class="ci"><div class="chk chkd"></div><span>Two‑way inventory sync</span></div><div class="pb pbp">Test connection</div><div class="pb">Manual refresh now</div></div></div></div>
+  </div>
+
+  <!-- GROUP HIGH: Guest self-service, waitlist, bulk messaging -->
+  <div class="sh">📱 HIGH — Guest Portal & Communications</div>
+  <div class="grid">
+    <!-- Guest in-stay portal -->
+    <div><div class="lbl">GP1 · Guest in‑stay self‑service portal</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">MY STAY</span><span class="new-badge">MISSING</span></div><div class="pc"><div><strong>J. Smith · Room 1</strong><br><span style="font-size:7px">Check‑out May 19</span></div><div class="card"><div class="pr"><span>Current tab</span><span class="pv">$285.00</span></div><div class="pbp" style="margin-top:3px">View full bill</div></div><div class="psec">Requests</div><div class="ci"><div class="chk"></div><span>Extra towels</span></div><div class="ci"><div class="chk"></div><span>Room service menu</span></div><div class="pb">Send request to staff</div></div></div></div>
+
+    <!-- Waitlist management -->
+    <div><div class="lbl">WL1 · Waitlist manager</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">WAITLIST</span><span class="new-badge">MISSING</span></div><div class="pc"><div class="card"><div class="flex-between"><span><strong>S. Khumalo</strong><br><span style="font-size:7px">2 guests · Jun 10–12</span></span><span class="tag tag-b">#1</span></div><div class="pb" style="margin-top:3px">Notify on availability</div></div><div class="card"><div><strong>L. Moyo</strong><br><span style="font-size:7px">1 guest · Jun 11–13</span><span class="tag tag-b" style="margin-left:6px">#2</span></div><div class="pb">Add to waitlist</div></div><div class="pbp">+ Add guest to waitlist</div></div></div></div>
+
+    <!-- Bulk messaging -->
+    <div><div class="lbl">BM1 · Bulk WhatsApp / SMS</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">BULK MESSAGE</span><span class="new-badge">MISSING</span></div><div class="pc"><div class="pi">Recipients: All in‑house guests (4)</div><div class="pi" style="min-height:45px">Good evening! Tomorrow’s breakfast is served from 7–10am. Reply with any dietary needs.</div><div class="ci"><div class="chk"></div><span>Schedule for later</span></div><div class="pbp">Send via WhatsApp</div><div class="pb">Send via SMS backup</div></div></div></div>
+  </div>
+
+  <!-- GROUP MEDIUM: Staff assignment, backup restore, provider payout -->
+  <div class="sh">🧹 MEDIUM — Operations & Settlements</div>
+  <div class="grid">
+    <!-- Housekeeper assignment -->
+    <div><div class="lbl">HK1 · Assign cleaners to rooms</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">CLEANER ASSIGNMENTS</span><span class="new-badge">MISSING</span></div><div class="pc"><div class="card"><div><strong>Room 1</strong> (Dirty)</div><div class="pi" style="display:flex;justify-content:space-between">Assign to: Grace ▾</div></div><div class="card"><div><strong>Room 3</strong> (Dirty)</div><div class="pi" style="display:flex;justify-content:space-between">Assign to: Samuel ▾</div></div><div class="pbp">Save assignments & notify staff</div><div class="pb">View today’s team workload</div></div></div></div>
+
+    <!-- Backup restore confirmation -->
+    <div><div class="lbl">BK1 · Restore backup wizard</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">RESTORE BACKUP</span><span class="new-badge">MISSING</span></div><div class="pc"><div class="ab ae">⚠ This will overwrite current data. Recommended only after full system backup.</div><div class="card"><div>File: lodge_2026-05-21.json</div><div class="pr"><span>Size</span><span>138 KB</span></div><div class="pr"><span>Records</span><span>42 bookings, 15 guests</span></div></div><div class="ci"><div class="chk"></div><span>Create safety backup before restore</span></div><div class="pb pbd">Proceed with restore</div></div></div></div>
+
+    <!-- Activity provider payout -->
+    <div><div class="lbl">AP1 · Provider commission payout</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">PROVIDER PAYOUTS</span><span class="new-badge">MISSING</span></div><div class="pc"><div class="card"><div class="flex-between"><span>Safari Trails Co.</span><span class="pv">$187.50 owed</span></div><div class="pr"><span>Matobo Hills (×3)</span><span>$56.25</span></div><div class="pr"><span>Wildlife tour (×2)</span><span>$131.25</span></div><div class="pbp">Mark as paid</div></div><div class="pb">Export settlement report</div></div></div></div>
+  </div>
+
+  <!-- ADDITIONAL: Missing integrations -->
+  <div class="sh">🔌 ADDITIONAL — Integration & API Management</div>
+  <div class="grid">
+    <div><div class="lbl">INT1 · API key / webhook management</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">API & WEBHOOKS</span><span class="new-badge">MISSING</span></div><div class="pc"><div class="card"><div class="pr"><span>Payment gateway (DPO)</span><span class="tag tag-g">Active</span></div><div class="pr"><span>WhatsApp (Twilio)</span><span class="tag tag-g">Active</span></div><div class="pr"><span>Channel manager</span><span class="tag tag-y">Needs reauth</span></div></div><div class="pi">Regenerate webhook secret</div><div class="pbp">Test all integrations</div></div></div></div>
+
+    <div><div class="lbl">INT2 · Accounting export (QuickBooks)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">ACCOUNTING EXPORT</span><span class="new-badge">MISSING</span></div><div class="pc"><div class="card"><div class="pr"><span>Journal entries (May)</span><span>42</span></div><div class="pr"><span>Total revenue</span><span>$14,200</span></div></div><div class="ci"><div class="chk chkd"></div><span>QuickBooks Online</span></div><div class="ci"><div class="chk"></div><span>Xero (CSV)</span></div><div class="pbp">Export & sync now</div></div></div></div>
+  </div>
+
+  <div style="margin: 3rem 0 2rem; text-align: center; font-size: 12px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 2rem;">
+    ✅ 12 additional screens identified as missing — covering no‑show, room move, folio split, multiple deposits, tax config, channel manager, in‑stay guest portal, waitlist, bulk messaging, cleaner assignment, backup restore, provider payouts, and integrations.<br>
+    With these, your app achieves full operational coverage for a real‑world lodge.
+  </div>
+</div>
+</body>
+</html>

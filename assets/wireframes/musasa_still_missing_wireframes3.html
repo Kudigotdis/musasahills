@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Musasa Hills Lodge — Guest Questionnaire, Profile Photo, Origin, Map Directions</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #f5f7fb;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    :root {
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f8fafc;
+      --color-background-tertiary: #f1f5f9;
+      --color-border-primary: #e2e8f0;
+      --color-border-secondary: #cbd5e1;
+      --color-text-primary: #0f172a;
+      --color-text-secondary: #475569;
+      --color-text-tertiary: #94a3b8;
+      --color-text-info: #2563eb;
+      --color-background-info: #eff6ff;
+      --color-text-success: #16a34a;
+      --color-background-success: #dcfce7;
+      --color-text-warning: #d97706;
+      --color-background-warning: #fef3c7;
+      --color-text-danger: #dc2626;
+      --color-background-danger: #fee2e2;
+    }
+    .sh {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      margin: 2rem 0 1rem;
+      display: inline-block;
+    }
+    .desc {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--color-text-info);
+      padding-left: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .phone {
+      width: 100%;
+      background: var(--color-background-secondary);
+      border-radius: 24px;
+      border: 1px solid var(--color-border-secondary);
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+    .ps {
+      background: var(--color-background-tertiary);
+      font-size: 8px;
+      color: var(--color-text-tertiary);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+    }
+    .ph {
+      background: var(--color-background-primary);
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pht {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+    .pc {
+      min-height: 280px;
+      background: var(--color-background-primary);
+      padding: 8px;
+      font-size: 9px;
+      line-height: 1.45;
+    }
+    .pr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+      font-size: 8.5px;
+    }
+    .pl { color: var(--color-text-secondary); }
+    .pv { font-weight: 500; color: var(--color-text-primary); }
+    .psec {
+      font-size: 7.5px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      padding: 6px 0 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .pb {
+      background: var(--color-background-secondary);
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-size: 8px;
+      text-align: center;
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      color: var(--color-text-primary);
+      font-weight: 500;
+      cursor: default;
+    }
+    .pbp { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; }
+    .pbd { background: var(--color-background-danger); color: var(--color-text-danger); border-color: transparent; }
+    .pi {
+      background: var(--color-background-secondary);
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 8px;
+      width: 100%;
+      margin-top: 4px;
+      color: var(--color-text-primary);
+    }
+    .card {
+      border: 0.5px solid var(--color-border-tertiary);
+      border-radius: 8px;
+      padding: 6px;
+      margin-bottom: 8px;
+      background: var(--color-background-primary);
+    }
+    .ci {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 0;
+      font-size: 8px;
+    }
+    .chk {
+      width: 10px;
+      height: 10px;
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 2px;
+      background: var(--color-background-primary);
+    }
+    .new-badge {
+      font-size: 8px;
+      background: var(--color-background-warning);
+      color: var(--color-text-warning);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .photo-upload {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--color-background-secondary);
+      border-radius: 12px;
+      padding: 8px;
+      margin: 6px 0;
+    }
+    .avatar-placeholder {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .map-button {
+      background: #34a853;
+      color: white;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 8px;
+    }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2 style="margin-bottom: 0.5rem;">📋 Guest Questionnaire & Profile Management</h2>
+  <p class="desc">Pre‑arrival or on‑boarding form with profile picture, origin tracking, and a map button for directions to the lodge. All data stored in guest record.</p>
+
+  <!-- GROUP: Guest questionnaire (guest-facing) -->
+  <div class="sh">📝 GUEST QUESTIONNAIRE (Pre‑arrival / Check‑in)</div>
+  <div class="grid">
+    <!-- Screen 1: Questionnaire form -->
+    <div><div class="lbl">GQ1 · Complete guest profile form</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">TELL US ABOUT YOU</span><span class="new-badge">REQUIRED</span></div><div class="pc"><div class="photo-upload"><div class="avatar-placeholder">📷</div><div class="pbp" style="width:auto;display:inline-block;margin-top:4px">+ Upload profile photo</div><span style="font-size:7px;color:var(--color-text-tertiary)">JPG or PNG, max 5MB</span></div><div class="pi">Full name: M. Ndlovu</div><div class="pi">Email: ndlovu@example.com</div><div class="pi">Phone: +263 77 123 4567</div><div class="pi">Coming from (city/country): Harare, Zimbabwe</div><div class="pi">Passport / ID number: ••••••••</div><div class="psec">Travel info</div><div class="pi">Flight / bus number (optional): FN 8222</div><div class="pbp">Save & continue →</div></div></div></div>
+
+    <!-- Screen 2: Directions map button (guest & staff) -->
+    <div><div class="lbl">GQ2 · Map directions to lodge</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">GET DIRECTIONS</span></div><div class="pc"><div style="text-align:center;margin-bottom:6px"><span style="font-size:24px">📍</span></div><div class="card"><div><strong>Musasa Hills Lodge</strong></div><div>123 Hillside Road, Bulawayo, Zimbabwe</div><div class="pr"><span>GPS coordinates</span><span>-20.1486, 28.5722</span></div></div><div class="pb map-button" style="background:#34a853;color:white;display:flex;gap:5px;align-items:center;justify-content:center">🗺️ Open in Google Maps</div><div class="pb" style="background:#4285f4;color:white">🌐 Open Apple Maps</div><div class="ab ai">Tap to launch navigation from your current location to the lodge.</div></div></div></div>
+  </div>
+
+  <!-- GROUP: Staff view of guest questionnaire data -->
+  <div class="sh">👁️ STAFF VIEW — Guest Questionnaire Data on Record</div>
+  <div class="grid">
+    <div><div class="lbl">GQ3 · Guest profile with photo & origin</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">GUEST PROFILE</span></div><div class="pc"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="width:40px;height:40px;border-radius:50%;background:#2563eb;display:flex;align-items:center;justify-content:center;color:white;font-size:16px">MN</div><div><strong>M. Ndlovu</strong><br><span style="font-size:7px">Member since May 2026</span></div></div><div class="card"><div class="pr"><span>📧 Email</span><span>ndlovu@example.com</span></div><div class="pr"><span>📞 Phone</span><span>+263 77 123 4567</span></div><div class="pr"><span>📍 Coming from</span><span class="pv">Harare, Zimbabwe</span></div><div class="pr"><span>🛂 ID/Passport</span><span>AA123456</span></div><div class="pr"><span>✈️ Flight/bus</span><span>FN 8222</span></div></div><div class="pbp">Edit questionnaire data</div><div class="pb">View document uploads</div></div></div></div>
+
+    <div><div class="lbl">GQ4 · Map button from guest profile</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">GUEST ACTIONS</span></div><div class="pc"><div class="card"><div><strong>Quick actions for M. Ndlovu</strong></div><div class="pb map-button" style="background:#34a853;color:white;margin-top:4px;display:flex;gap:5px;align-items:center;justify-content:center">🗺️ Directions to lodge (Google Maps)</div><div class="pb">Send WhatsApp message</div><div class="pb">Email pre‑arrival info</div></div><div class="ab ai">Staff can also tap the map button to assist the guest with navigation or share the location.</div></div></div></div>
+  </div>
+
+  <!-- GROUP: Pre-filled questionnaire link (guest portal) -->
+  <div class="sh">🔗 GUEST PORTAL — Questionnaire Access</div>
+  <div class="grid">
+    <div><div class="lbl">GQ5 · Secure link sent to guest</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">COMPLETE YOUR PROFILE</span></div><div class="pc"><div class="ab as">✓ Your booking is confirmed. Please complete your profile so we can personalise your stay.</div><div class="card"><div>M. Ndlovu · Room 2 · Jun 12–15</div></div><div class="pbp">Continue to questionnaire →</div><div style="font-size:7px;color:var(--color-text-tertiary);margin-top:6px">This link expires 48h before check‑in.</div></div></div></div>
+
+    <div><div class="lbl">GQ6 · Admin: questionnaire responses list</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">QUESTIONNAIRE RESPONSES</span></div><div class="pc"><div class="card"><div class="flex-between"><span>M. Ndlovu</span><span class="tag tag-g">Completed</span></div><div>From: Harare | Photo: ✓</div></div><div class="card"><div class="flex-between"><span>J. Smith</span><span class="tag tag-y">Pending</span></div><div>Reminder sent May 22</div></div><div class="pb">Export all guest data (CSV)</div><div class="pbp">Send bulk reminder</div></div></div></div>
+  </div>
+
+  <!-- Additional: Map button in multiple contexts -->
+  <div class="sh">📍 MAP BUTTON — Available Throughout the App</div>
+  <div class="grid">
+    <div><div class="lbl">MAP1 · In booking confirmation (guest view)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">BOOKING CONFIRMED</span></div><div class="pc"><div class="ab as">✓ Your stay is confirmed. Need directions?</div><div class="pb map-button" style="background:#34a853;color:white">🗺️ Get directions on Google Maps</div><div class="pb">Add to calendar</div></div></div></div>
+
+    <div><div class="lbl">MAP2 · In transit dispatch (staff)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">SEND LOCATION TO DRIVER</span></div><div class="pc"><div><strong>Guest: M. Ndlovu</strong><br><span style="font-size:7px">Pickup: Harare airport</span></div><div class="pb map-button" style="background:#34a853;color:white">🗺️ Share lodge location with driver</div><div class="pb">Notify guest of ETA</div></div></div></div>
+  </div>
+
+  <div style="margin: 3rem 0 2rem; text-align: center; font-size: 12px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 2rem;">
+    ✅ Guest questionnaire with profile photo, origin tracking, and Google Maps directions added.<br>
+    All data stored per guest record. Staff can view/edit questionnaire responses. Map button available in guest portal, booking confirmation, staff profile, and transit dispatch.
+  </div>
+</div>
+</body>
+</html>

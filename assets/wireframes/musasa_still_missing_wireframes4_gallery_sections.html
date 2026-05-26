@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Musasa Hills Lodge — Gallery Module (Missing Feature)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #f5f7fb;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    :root {
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f8fafc;
+      --color-background-tertiary: #f1f5f9;
+      --color-border-primary: #e2e8f0;
+      --color-border-secondary: #cbd5e1;
+      --color-text-primary: #0f172a;
+      --color-text-secondary: #475569;
+      --color-text-tertiary: #94a3b8;
+      --color-text-info: #2563eb;
+      --color-background-info: #eff6ff;
+      --color-text-success: #16a34a;
+      --color-background-success: #dcfce7;
+      --color-text-warning: #d97706;
+      --color-background-warning: #fef3c7;
+    }
+    .sh {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      margin: 2rem 0 1rem;
+      display: inline-block;
+    }
+    .desc {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--color-text-info);
+      padding-left: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .phone {
+      width: 100%;
+      background: var(--color-background-secondary);
+      border-radius: 24px;
+      border: 1px solid var(--color-border-secondary);
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+    .ps {
+      background: var(--color-background-tertiary);
+      font-size: 8px;
+      color: var(--color-text-tertiary);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+    }
+    .ph {
+      background: var(--color-background-primary);
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pht {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+    .pc {
+      min-height: 280px;
+      background: var(--color-background-primary);
+      padding: 8px;
+      font-size: 9px;
+      line-height: 1.45;
+    }
+    .pb {
+      background: var(--color-background-secondary);
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-size: 8px;
+      text-align: center;
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      color: var(--color-text-primary);
+      font-weight: 500;
+      cursor: default;
+    }
+    .pbp { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; }
+    .card {
+      border: 0.5px solid var(--color-border-tertiary);
+      border-radius: 8px;
+      padding: 6px;
+      margin-bottom: 8px;
+      background: var(--color-background-primary);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin: 8px 0;
+    }
+    .gallery-thumb {
+      background: var(--color-background-tertiary);
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--color-text-tertiary);
+    }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; }
+    .new-badge {
+      font-size: 8px;
+      background: var(--color-background-warning);
+      color: var(--color-text-warning);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2 style="margin-bottom: 0.5rem;">🖼️ Gallery Module — Previously Missing</h2>
+  <p class="desc">Dedicated gallery section for lodge photos, room types, activities, and events. Staff can upload, caption, and reorder images. Guests can browse in the portal.</p>
+
+  <!-- Guest-facing gallery tabs -->
+  <div class="sh">📸 GUEST-FACING GALLERY (Mobile & Web Portal)</div>
+  <div class="grid">
+    <!-- Gallery main screen -->
+    <div><div class="lbl">GAL1 · Main gallery hub</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">LODGE GALLERY</span></div><div class="pc"><div style="display:flex;gap:4px;margin-bottom:8px"><div class="pbp" style="margin:0;flex:1">Lodge</div><div class="pb" style="margin:0;flex:1">Rooms</div><div class="pb" style="margin:0;flex:1">Activities</div><div class="pb" style="margin:0;flex:1">Events</div></div><div class="gallery-grid"><div class="gallery-thumb">🏊</div><div class="gallery-thumb">🍽️</div><div class="gallery-thumb">🌿</div><div class="gallery-thumb">🏔️</div><div class="gallery-thumb">🔥</div><div class="gallery-thumb">🛏️</div></div><div class="pb">View all 42 photos</div></div></div></div>
+
+    <!-- Room gallery -->
+    <div><div class="lbl">GAL2 · Room type gallery (Acacia Suite)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">ACACIA SUITE</span><span class="new-badge">8 PHOTOS</span></div><div class="pc"><div class="gallery-grid"><div class="gallery-thumb" style="background:#2563eb20">🛏️</div><div class="gallery-thumb" style="background:#2563eb20">🛁</div><div class="gallery-thumb" style="background:#2563eb20">🪴</div><div class="gallery-thumb" style="background:#2563eb20">🚪</div><div class="gallery-thumb" style="background:#2563eb20">🪟</div><div class="gallery-thumb" style="background:#2563eb20">🧺</div></div><div class="pb">Tap to view fullscreen</div><div class="pb">Request this room →</div></div></div></div>
+
+    <!-- Activity gallery -->
+    <div><div class="lbl">GAL3 · Activity gallery</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">MATOBO HILLS TOUR</span></div><div class="pc"><div class="gallery-grid"><div class="gallery-thumb">🦏</div><div class="gallery-thumb">⛰️</div><div class="gallery-thumb">🪨</div></div><div class="ab ai">Guided tours available daily. See photos from recent guests.</div><div class="pb">Book this activity</div></div></div></div>
+  </div>
+
+  <!-- Staff-side gallery management -->
+  <div class="sh">🛠️ STAFF GALLERY MANAGEMENT (Upload, reorder, caption)</div>
+  <div class="grid">
+    <div><div class="lbl">GAL4 · Media library manager</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">MEDIA LIBRARY</span></div><div class="pc"><div class="pbp">+ Upload new images</div><div class="card"><div class="flex-between"><span>🏊 Pool area (3 images)</span><span class="tag">Reorder</span></div><div class="flex-between"><span>🍽️ Restaurant (5 images)</span><span>Edit</span></div><div class="flex-between"><span>🛏️ Room 1 (8 images)</span><span>Edit</span></div></div><div class="pb">Bulk upload (ZIP)</div><div class="pb">Set cover image per category</div></div></div></div>
+
+    <div><div class="lbl">GAL5 · Image editor & captioning</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">EDIT IMAGE</span></div><div class="pc"><div class="gallery-thumb" style="height:80px;margin-bottom:6px">🖼️</div><div class="pi">Caption: "Sunset view from pool deck"</div><div class="ci"><div class="chk chkd"></div><span>Show in lobby slideshow</span></div><div class="pbp">Save changes</div><div class="pbd">Delete image</div></div></div></div>
+
+    <div><div class="lbl">GAL6 · Gallery categories setup</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">GALLERY CATEGORIES</span></div><div class="pc"><div class="card"><div class="flex-between"><span>🏔 Lodge & grounds</span><span>12 images</span></div><div class="flex-between"><span>🛏️ Rooms</span><span>24 images</span></div><div class="flex-between"><span>🌿 Activities</span><span>6 images</span></div><div class="flex-between"><span>🎉 Events / weddings</span><span>8 images</span></div></div><div class="pbp">+ Add new category</div></div></div></div>
+  </div>
+
+  <!-- Additional context: gallery in guest booking confirmation -->
+  <div class="sh">🔗 GALLERY INTEGRATIONS</div>
+  <div class="grid">
+    <div><div class="lbl">GAL7 · Room confirmation with gallery link</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">YOUR ROOM</span></div><div class="pc"><div><strong>Acacia Suite confirmed</strong></div><div class="gallery-grid" style="grid-template-columns:repeat(4,1fr)"><div class="gallery-thumb" style="height:35px">🛏️</div><div class="gallery-thumb" style="height:35px">🛁</div><div class="gallery-thumb" style="height:35px">🪴</div><div class="gallery-thumb" style="height:35px">🚪</div></div><div class="pb">View full room gallery</div></div></div></div>
+
+    <div><div class="lbl">GAL8 · WhatsApp share of gallery image</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">SHARE PHOTO</span></div><div class="pc"><div class="gallery-thumb" style="height:80px">🏔️</div><div class="ci"><div class="chk"></div><span>Send to guest via WhatsApp</span></div><div class="pbp">Share now</div></div></div></div>
+  </div>
+
+  <div style="margin: 3rem 0 2rem; text-align: center; font-size: 12px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 2rem;">
+    ✅ Complete gallery module added: guest view (lodge, rooms, activities, events), staff media manager (upload, caption, reorder, categories), and integrations (booking confirmation, WhatsApp sharing).<br>
+    No gallery existed previously — this fills that gap completely.
+  </div>
+</div>
+</body>
+</html>

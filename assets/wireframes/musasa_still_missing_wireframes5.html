@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Musasa Hills Lodge — Complete Missing Features (All Requests)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #f5f7fb;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    :root {
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f8fafc;
+      --color-background-tertiary: #f1f5f9;
+      --color-border-primary: #e2e8f0;
+      --color-border-secondary: #cbd5e1;
+      --color-text-primary: #0f172a;
+      --color-text-secondary: #475569;
+      --color-text-tertiary: #94a3b8;
+      --color-text-info: #2563eb;
+      --color-background-info: #eff6ff;
+      --color-text-success: #16a34a;
+      --color-background-success: #dcfce7;
+      --color-text-warning: #d97706;
+      --color-background-warning: #fef3c7;
+      --color-text-danger: #dc2626;
+      --color-background-danger: #fee2e2;
+    }
+    .sh {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      margin: 2rem 0 1rem;
+      display: inline-block;
+    }
+    .desc {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--color-text-info);
+      padding-left: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .phone {
+      width: 100%;
+      background: var(--color-background-secondary);
+      border-radius: 24px;
+      border: 1px solid var(--color-border-secondary);
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+    .ps {
+      background: var(--color-background-tertiary);
+      font-size: 8px;
+      color: var(--color-text-tertiary);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+    }
+    .ph {
+      background: var(--color-background-primary);
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pht {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+    .pc {
+      min-height: 280px;
+      background: var(--color-background-primary);
+      padding: 8px;
+      font-size: 9px;
+      line-height: 1.45;
+    }
+    .pr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+      font-size: 8.5px;
+    }
+    .pl { color: var(--color-text-secondary); }
+    .pv { font-weight: 500; color: var(--color-text-primary); }
+    .psec {
+      font-size: 7.5px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      padding: 6px 0 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .pb {
+      background: var(--color-background-secondary);
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-size: 8px;
+      text-align: center;
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      color: var(--color-text-primary);
+      font-weight: 500;
+      cursor: default;
+    }
+    .pbp { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; }
+    .pbd { background: var(--color-background-danger); color: var(--color-text-danger); border-color: transparent; }
+    .pbw { background: var(--color-background-warning); color: var(--color-text-warning); border-color: transparent; }
+    .pbs { background: var(--color-background-success); color: var(--color-text-success); border-color: transparent; }
+    .pi {
+      background: var(--color-background-secondary);
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 8px;
+      width: 100%;
+      margin-top: 4px;
+      color: var(--color-text-primary);
+    }
+    .card {
+      border: 0.5px solid var(--color-border-tertiary);
+      border-radius: 8px;
+      padding: 6px;
+      margin-bottom: 8px;
+      background: var(--color-background-primary);
+    }
+    .ci {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 0;
+      font-size: 8px;
+    }
+    .chk {
+      width: 10px;
+      height: 10px;
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 2px;
+      background: var(--color-background-primary);
+    }
+    .chkd { background: var(--color-text-info); border-color: var(--color-text-info); }
+    .new-badge {
+      font-size: 8px;
+      background: var(--color-background-warning);
+      color: var(--color-text-warning);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      text-align: center;
+      font-size: 7px;
+      margin: 6px 0;
+    }
+    .calendar-day {
+      background: var(--color-background-secondary);
+      padding: 4px 2px;
+      border-radius: 4px;
+    }
+    .calendar-day.available { background: var(--color-background-success); color: var(--color-text-success); }
+    .calendar-day.booked { background: var(--color-background-danger); color: var(--color-text-danger); }
+    .calendar-day.partial { background: var(--color-background-warning); color: var(--color-text-warning); }
+    .notification-badge {
+      background: #ef4444;
+      color: white;
+      border-radius: 10px;
+      padding: 0px 5px;
+      font-size: 7px;
+      margin-left: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2 style="margin-bottom: 0.5rem;">🏔 Musasa Hills Lodge — Complete Missing Features</h2>
+  <p class="desc">All requested features: local recommendations, staff scheduling, group booking, public booking calendar, digital guest directory, revenue KPI dashboard, maintenance spare parts, guest document storage, staff push notifications, deposit/cancellation policy engine, stocktake integration.</p>
+
+  <!-- 1. LOCAL RECOMMENDATIONS (restaurants, tours, transport with admin pricing) -->
+  <div class="sh">🍽️ LOCAL RECOMMENDATIONS (Admin-editable)</div>
+  <div class="grid">
+    <div><div class="lbl">REC1 · Guest view: restaurants & tours</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">LOCAL RECOMMENDATIONS</span></div><div class="pc"><div class="card"><div class="flex-between"><span>🍕 The Boma Pizza</span><span class="tag">$$</span></div><div>2.3 km · Open 11am–10pm</div><div class="pbp" style="margin-top:3px">📍 Get directions</div></div><div class="card"><div class="flex-between"><span>🥘 Zambezi Grill</span><span class="tag">$$$</span></div><div>4.1 km · Traditional cuisine</div><div class="pbp">Book a table</div></div><div class="card"><div class="flex-between"><span>🦁 Matobo Hills Tour</span><span class="pv">$85 p.p.</span></div><div>Departs 8am, 5hrs</div><div class="pb">Book transport + tour</div></div><div class="pb">➕ Suggest a place (staff only)</div></div></div></div>
+
+    <div><div class="lbl">REC2 · Admin: manage listings & pricing</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">MANAGE RECOMMENDATIONS</span></div><div class="pc"><div class="card"><div class="flex-between"><span>Zambezi Grill</span><span class="tag tag-b">Edit</span></div><div>Price range: $$$ · Commission: 10%</div></div><div class="card"><div class="flex-between"><span>Airport Shuttle</span><span class="tag tag-b">Edit</span></div><div>Zone 1: $20 · Zone 2: $35 · Zone 3: $60</div></div><div class="pi">+ Add new restaurant / tour / transport</div><div class="pbp">Save all changes</div></div></div></div>
+  </div>
+
+  <!-- 2. STAFF SCHEDULING & SHIFT MANAGEMENT -->
+  <div class="sh">👥 STAFF SCHEDULING & SHIFT MANAGEMENT</div>
+  <div class="grid">
+    <div><div class="lbl">SS1 · Weekly roster (manager view)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">STAFF ROSTER</span><span class="new-badge">NEW</span></div><div class="pc"><div class="psec">Week of May 24–30</div><div class="card"><div><strong>Grace (Cleaner)</strong><br>Mon–Wed: Rooms 1,2,3 · Thu–Fri: Rooms 4,5,6</div><div class="pb">Swap shift</div></div><div class="card"><div><strong>Samuel (Driver)</strong><br>Mon 8–4, Tue 12–8, Wed off, Thu 8–4, Fri 12–8</div><div class="pb">Request time off</div></div><div class="pbp">+ Assign new shift</div></div></div></div>
+
+    <div><div class="lbl">SS2 · Shift swap approval (manager)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">PENDING REQUESTS</span></div><div class="pc"><div class="card"><div><strong>Samuel ↔ Thabo</strong><br>May 26: Samuel wants PM, Thabo AM</div><div class="flex-between" style="margin-top:4px"><div class="pbp" style="flex:1;margin:0 2px 0 0">Approve</div><div class="pbd" style="flex:1;margin:0">Reject</div></div></div><div class="card"><div><strong>Grace time off</strong><br>May 28–29 (2 days) · Reason: sick</div><div class="flex-between"><div class="pbp" style="flex:1">Approve</div><div class="pbd" style="flex:1">Reject</div></div></div></div></div></div>
+  </div>
+
+  <!-- 3. GROUP BOOKING -->
+  <div class="sh">👰 GROUP BOOKING (Wedding / Corporate)</div>
+  <div class="grid">
+    <div><div class="lbl">GB1 · Create group booking</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">GROUP BOOKING</span></div><div class="pc"><div class="pi">Event name: Chitate Wedding</div><div class="pi">Dates: Oct 10–12, 2026</div><div class="pi">Rooms to block: All 6 rooms</div><div class="pr"><span>Room rate (special)</span><span>$110 / night</span></div><div class="pr"><span>Master deposit paid</span><span class="pbs">$2,782.50</span></div><div class="pbp">Reserve group block</div><div class="pb">Generate master invoice</div></div></div></div>
+
+    <div><div class="lbl">GB2 · Per-guest folios (sub-accounts)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">GROUP FOLIOS</span></div><div class="pc"><div class="card"><div class="flex-between"><span>M. Ndlovu (Room 2)</span><span>$450</span></div><div class="pb">View bill</div></div><div class="card"><div class="flex-between"><span>T. Dube (Room 3)</span><span>$450</span></div><div class="pb">View bill</div></div><div class="pbp">Assign charges to group master</div></div></div></div>
+  </div>
+
+  <!-- 4. PUBLIC BOOKING CALENDAR (Guest-facing availability) -->
+  <div class="sh">📅 PUBLIC BOOKING CALENDAR (Room availability)</div>
+  <div class="grid">
+    <div><div class="lbl">CAL1 · Availability by date</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">CHECK AVAILABILITY</span></div><div class="pc"><div class="psec">June 2026</div><div class="calendar-grid"><div class="calendar-day">S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div><div class="calendar-day">1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div class="calendar-day available">9</div><div class="calendar-day available">10</div><div class="calendar-day partial">11</div><div class="calendar-day booked">12</div><div class="calendar-day booked">13</div><div>14</div></div><div class="ci"><div class="chk chkd"></div><span>Available</span><div class="chk" style="background:#fef3c7"></div><span>Partial</span><div class="chk" style="background:#fee2e2"></div><span>Booked</span></div><div class="pbp">Select dates → Book now</div></div></div></div>
+  </div>
+
+  <!-- 5. DIGITAL GUEST DIRECTORY (In-room tablet / QR) -->
+  <div class="sh">📱 DIGITAL GUEST DIRECTORY (In-room tablet / QR code)</div>
+  <div class="grid">
+    <div><div class="lbl">DGD1 · Guest view (in-room)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">WELCOME TO MUSASA</span></div><div class="pc"><div><strong>J. Smith · Room 1</strong></div><div class="card"><div class="flex-between"><span>📶 WiFi password</span><span>musasa2026!</span></div><div class="flex-between"><span>🍽️ Restaurant hours</span><span>7am–9pm</span></div><div class="flex-between"><span>🧺 Request housekeeping</span><span class="pbp" style="width:auto;margin:0">Send</span></div><div class="flex-between"><span>🚕 Order taxi</span><span class="pbp" style="width:auto;margin:0">Call</span></div></div><div class="pb">View spa menu</div><div class="pb">Call front desk (0)</div></div></div></div>
+  </div>
+
+  <!-- 6. REVENUE KPI DASHBOARD (RevPAR, ADR, trends) -->
+  <div class="sh">📊 REVENUE KPI DASHBOARD</div>
+  <div class="grid">
+    <div><div class="lbl">KPI1 · Executive dashboard</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">REVENUE KPIs</span></div><div class="pc"><div class="card"><div class="pr"><span>RevPAR (last 30d)</span><span class="pv">$98.50</span></div><div class="pr"><span>ADR (avg daily rate)</span><span class="pv">$142.00</span></div><div class="pr"><span>Occupancy %</span><span class="pv">69%</span></div><div class="pr"><span>vs last year</span><span class="tag tag-g">+5.2%</span></div></div><div class="pr"><span>Projected month end</span><span>$24,350</span></div><div class="pb">View trend charts</div></div></div></div>
+  </div>
+
+  <!-- 7. MAINTENANCE SPARE PARTS TRACKER -->
+  <div class="sh">🔧 MAINTENANCE SPARE PARTS INVENTORY</div>
+  <div class="grid">
+    <div><div class="lbl">SP1 · Parts stock & reorder alerts</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">SPARE PARTS</span></div><div class="pc"><div class="card"><div class="flex-between"><span>Shower cartridge (model X)</span><span class="tag tag-y">2 left</span></div><div>Reorder at 1</div></div><div class="card"><div class="flex-between"><span>LED bulb (warm white)</span><span class="tag tag-r">0 left</span></div><div class="pbd">Order now</div></div><div class="card"><div class="flex-between"><span>Air filter (AC unit)</span><span class="tag tag-g">6 left</span></div></div><div class="pb">Link to purchase order</div></div></div></div>
+  </div>
+
+  <!-- 8. GUEST DOCUMENT STORAGE (passport/ID uploads) -->
+  <div class="sh">📄 GUEST DOCUMENT STORAGE</div>
+  <div class="grid">
+    <div><div class="lbl">DOC1 · Guest document upload (pre-arrival)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">UPLOAD ID</span></div><div class="pc"><div class="pi">Passport / National ID</div><div class="photo-upload" style="background:var(--color-background-secondary);border-radius:8px;padding:8px;text-align:center">📄 Passport_JohnSmith.pdf<br><span class="pbp" style="display:inline-block;width:auto">+ Upload file</span></div><div class="ab ai">Securely stored for compliance. Only staff with admin role can view.</div><div class="pbp">Save document</div></div></div></div>
+
+    <div><div class="lbl">DOC2 · Staff view/download guest docs</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">GUEST DOCUMENTS</span></div><div class="pc"><div class="card"><div class="flex-between"><span>J. Smith · Passport</span><span class="pbp" style="width:auto">View</span></div></div><div class="card"><div class="flex-between"><span>M. Ndlovu · ID</span><span class="pbp" style="width:auto">View</span></div></div><div class="pb">Download all as ZIP</div></div></div></div>
+  </div>
+
+  <!-- 9. STAFF PUSH NOTIFICATION ENGINE -->
+  <div class="sh">🔔 STAFF PUSH NOTIFICATION ENGINE</div>
+  <div class="grid">
+    <div><div class="lbl">PUSH1 · Notification center (staff)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">NOTIFICATIONS</span><span class="notification-badge">3</span></div><div class="pc"><div class="card"><div class="flex-between"><span>🏨 Room 1 checked out</span><span>2 min ago</span></div><div class="pb">Assign cleaning</div></div><div class="card"><div class="flex-between"><span>💳 New online booking (M. Ndlovu)</span><span>1 hour ago</span></div><div class="pb">Confirm deposit</div></div><div class="card"><div class="flex-between"><span>⛽ Generator fuel low (72%)</span><span>3 hours ago</span></div><div class="pb">Schedule refuel</div></div><div class="pbp">Mark all as read</div></div></div></div>
+
+    <div><div class="lbl">PUSH2 · Push settings (admin)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">ALERT RULES</span></div><div class="pc"><div class="ci"><div class="chk chkd"></div><span>Check-out → notify housekeeping</span></div><div class="ci"><div class="chk chkd"></div><span>New online booking → notify front desk</span></div><div class="ci"><div class="chk chkd"></div><span>Generator fuel &lt; 75% → notify manager</span></div><div class="ci"><div class="chk"></div><span>Low stock (par breach) → notify stock manager</span></div><div class="pbp">Save push rules</div></div></div></div>
+  </div>
+
+  <!-- 10. DEPOSIT & CANCELLATION POLICY ENGINE -->
+  <div class="sh">💰 DEPOSIT & CANCELLATION POLICY ENGINE (Sliding Scale)</div>
+  <div class="grid">
+    <div><div class="lbl">POL1 · Visual policy calculator (staff)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">CANCELLATION CALCULATOR</span></div><div class="pc"><div class="pi">Booking total: $450 · Deposit paid: $182.50</div><div class="psec">Days before arrival</div><div class="pr"><span>60+ days</span><span>Full refund minus $25 fee</span></div><div class="pr"><span>30–59 days</span><span class="tag tag-y">Forfeit deposit ($182.50)</span></div><div class="pr"><span>14–29 days</span><span class="tag tag-r">Forfeit 75% ($337.50)</span></div><div class="pr"><span>&lt;14 days or no-show</span><span class="tag tag-r">100% forfeit ($450)</span></div><div class="pb">Apply policy to booking</div></div></div></div>
+
+    <div><div class="lbl">POL2 · Deposit requirements (admin config)</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">DEPOSIT RULES</span></div><div class="pc"><div class="pr"><span>Standard deposit</span><div class="pi" style="width:50px">50%</div></div><div class="pr"><span>Peak season (Dec–Jan)</span><div class="pi" style="width:50px">100%</div></div><div class="pr"><span>Balance due days before arrival</span><div class="pi" style="width:50px">30</div></div><div class="pbp">Save policy</div></div></div></div>
+  </div>
+
+  <!-- 11. INTEGRATED STOCKTAKE MODULE (from your provided HTML) -->
+  <div class="sh">📦 WEEKLY STOCKTAKE MODULE (with par levels)</div>
+  <div class="grid">
+    <div><div class="lbl">STK1 · Sunday stocktake matrix</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">STOCKTAKE</span></div><div class="pc"><div class="card"><div class="flex-between"><span>Premium African Gin</span><span class="tag tag-r">Below par</span></div><div class="pr"><span>Expected: 12</span><span>Par: 15</span></div><div class="counter-control" style="display:flex;gap:4px;margin-top:4px"><button class="c-btn">−</button><span class="pv">9</span><button class="c-btn">+</button></div></div><div class="card"><div class="flex-between"><span>Luxury bed sheets</span><span class="tag tag-g">OK</span></div><div class="pr"><span>Counted: 24</span><span>Par: 24</span></div></div><div class="pbp">Save & generate shopping list</div><div class="pb">View deficits → purchase order</div></div></div></div>
+  </div>
+
+  <!-- 12. STAFF NOTICE BOARD (Automated emails & messages) -->
+  <div class="sh">📢 STAFF NOTICE BOARD (Automated messages & announcements)</div>
+  <div class="grid">
+    <div><div class="lbl">NB1 · Internal notice board</div><div class="phone"><div class="ps"><span>9:41</span><span><span class="sdot dg"></span></span></div><div class="ph"><span class="pht">STAFF NOTICE BOARD</span><span class="new-badge">2 unread</span></div><div class="pc"><div class="card"><div class="flex-between"><span>⚠️ Generator maintenance May 26</span><span class="tag tag-y">Urgent</span></div><div>Posted by Admin · 10:30 AM</div><div class="pb">Mark as read</div></div><div class="card"><div class="flex-between"><span>🎉 Staff party Friday 7pm</span><span>Posted by Thabo</span></div><div class="pb">Acknowledge</div></div><div class="pbp">+ Post new announcement</div></div></div></div>
+  </div>
+
+  <div style="margin: 3rem 0 2rem; text-align: center; font-size: 12px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 2rem;">
+    ✅ All requested features now have wireframes: local recommendations (admin-editable), staff scheduling, group booking, public booking calendar, digital guest directory, revenue KPIs, spare parts tracker, guest document storage, push notifications, deposit/cancellation policy engine, stocktake module, and staff notice board.<br>
+    The app is fully featured and ready for development handoff.
+  </div>
+</div>
+</body>
+</html>

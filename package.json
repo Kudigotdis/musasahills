@@ -1,0 +1,34 @@
+{
+  "name": "musasa-hills-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node -e \"require('fs').copyFileSync('_index.dev.html','index.html')\" && node scripts/copy-garden.cjs && node scripts/copy-weddings.cjs && node scripts/copy-gallery.cjs && node scripts/copy-activities.cjs && vite build && node scripts/postbuild.cjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.106.1",
+    "@tanstack/react-query": "^5.100.14",
+    "browser-image-compression": "^2.0.2",
+    "date-fns": "^4.3.0",
+    "framer-motion": "^12.40.0",
+    "jszip": "^3.10.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hot-toast": "^2.6.0",
+    "react-router-dom": "^6.30.1",
+    "vite-plugin-pwa": "^1.3.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "jsdom": "^26.1.0",
+    "vite": "^5.4.19",
+    "vitest": "^3.1.3"
+  }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musasa Hills - Offline</title>
+  <meta name="theme-color" content="#2A5D3A">
+  <style>
+    :root {
+      --mh-white: #fff;
+      --mh-gold: #b6964d;
+      --mh-green: #2a5d3a;
+      --mh-light: rgba(232,232,232,.25);
+      --mh-border: rgba(42,93,58,.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--mh-green);
+      background: linear-gradient(180deg, #fff, #f7faf7);
+      padding: 16px;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      background: var(--mh-white);
+      border: 1px solid var(--mh-border);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0,0,0,.08);
+    }
+    .logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      border: 1px solid var(--mh-border);
+      object-fit: cover;
+      background: #fff;
+      margin: 0 auto 12px;
+    }
+    h1 { font-size: 1.15rem; margin-bottom: 8px; }
+    p { font-size: .92rem; line-height: 1.5; color: #3e5f4b; }
+    .note {
+      margin-top: 12px;
+      background: var(--mh-light);
+      border: 1px solid var(--mh-border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: .84rem;
+    }
+    .btn {
+      margin-top: 14px;
+      border: 1px solid var(--mh-gold);
+      background: rgba(182,150,77,.16);
+      color: var(--mh-green);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="./logo.png" alt="Musasa Hills logo">
+    <h1>You are offline</h1>
+    <p>Musasa Hills app cannot reach the network right now. Core cached pages remain available.</p>
+    <div class="note">Reconnect to sync updates, booking actions, and live operations data.</div>
+    <button class="btn" onclick="location.href='./index.html'">Retry App</button>
+  </main>
+</body>
+</html>

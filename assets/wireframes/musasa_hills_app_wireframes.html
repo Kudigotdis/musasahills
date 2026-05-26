@@ -1,0 +1,1292 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ :root {
+  --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: rgba(233, 233, 233, 0.25);
+  --color-background-tertiary: rgba(233, 233, 233, 0.25);
+  --color-background-info: rgba(182, 150, 77, 0.15);
+  --color-background-success: rgba(42, 93, 58, 0.15);
+  --color-background-warning: rgba(182, 150, 77, 0.2);
+  --color-background-danger: rgba(141, 39, 39, 0.12);
+  --color-text-primary: #123524;
+  --color-text-secondary: #2a5d3a;
+  --color-text-tertiary: #6f7e74;
+  --color-text-info: #b6964d;
+  --color-text-success: #2a5d3a;
+  --color-text-warning: #886b2f;
+  --color-text-danger: #8d2727;
+  --color-border-secondary: rgba(42, 93, 58, 0.25);
+  --color-border-tertiary: rgba(42, 93, 58, 0.15);
+  --border-radius-lg: 12px;
+ }
+body { font-family: var(--font-sans, sans-serif); }
+
+.section-header {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+  padding: 1.5rem 0 0.5rem;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  margin-bottom: 1rem;
+}
+.section-header:first-child { padding-top: 0; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+.screen {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  font-size: 11px;
+  color: var(--color-text-primary);
+}
+.screen-header {
+  background: var(--color-background-secondary);
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.screen-title { font-size: 10px; font-weight: 500; color: var(--color-text-secondary); }
+.screen-badge {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.badge-new { background: var(--color-background-info); color: var(--color-text-info); }
+.badge-ok { background: var(--color-background-success); color: var(--color-text-success); }
+.badge-warn { background: var(--color-background-warning); color: var(--color-text-warning); }
+.badge-err { background: var(--color-background-danger); color: var(--color-text-danger); }
+
+.screen-body { padding: 10px; }
+
+/* Phone shell */
+.phone {
+  width: 167.7px;
+  background: var(--color-background-secondary);
+  border-radius: 18px;
+  border: 1.5px solid var(--color-border-secondary);
+  overflow: hidden;
+  margin: 0 auto;
+}
+.phone-status {
+  background: var(--color-background-tertiary);
+  font-size: 8px;
+  color: var(--color-text-tertiary);
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+.phone-header {
+  background: var(--color-background-primary);
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.phone-header-title { font-size: 9px; font-weight: 500; }
+.sync-dot {
+  width: 6px; height: 6px; border-radius: 50%; display: inline-block;
+  margin-right: 3px; vertical-align: middle;
+}
+.sync-green { background: #22c55e; }
+.sync-amber { background: #f59e0b; }
+.sync-red { background: #ef4444; }
+
+.phone-content {
+  min-height: 240px;
+  background: var(--color-background-primary);
+  padding: 6px;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.phone-nav {
+  background: var(--color-background-secondary);
+  border-top: 0.5px solid var(--color-border-tertiary);
+  padding: 4px 0 6px;
+  display: flex;
+  justify-content: space-around;
+  font-size: 8px;
+  color: var(--color-text-secondary);
+}
+.phone-nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 7.5px;
+}
+.phone-nav-item.active { color: var(--color-text-info); }
+.icon { width: 14px; height: 14px; color: currentColor; }
+.nav-icon { width: 13px; height: 13px; }
+.search-icon { width: 11px; height: 11px; }
+
+.mh-accordion {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+}
+.mh-accordion details {
+  border: 1px solid var(--color-border-tertiary);
+  border-radius: 10px;
+  background: var(--color-background-primary);
+  overflow: hidden;
+}
+.mh-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  background: linear-gradient(90deg, rgba(182, 150, 77, 0.14), rgba(42, 93, 58, 0.08));
+}
+.mh-accordion summary::-webkit-details-marker { display: none; }
+.mh-accordion .acc-body { padding: 10px; font-size: 8.5px; color: var(--color-text-secondary); }
+.mh-accordion .acc-gallery {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.mh-accordion .acc-gallery img {
+  width: 100%;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 0.5px solid var(--color-border-tertiary);
+}
+
+/* Content blocks inside phones */
+.p-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 4px 0;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  font-size: 8.5px;
+}
+.p-row:last-child { border-bottom: none; }
+.p-label { color: var(--color-text-secondary); }
+.p-val { font-weight: 500; }
+.p-tag {
+  font-size: 7.5px; padding: 1px 5px; border-radius: 8px; font-weight: 500;
+}
+.tag-clean { background: #d1fae5; color: #065f46; }
+.tag-dirty { background: #fee2e2; color: #991b1b; }
+.tag-occ   { background: #dbeafe; color: #1e40af; }
+.tag-maint { background: #fef3c7; color: #92400e; }
+
+.p-section { font-size: 7.5px; font-weight: 500; color: var(--color-text-secondary); padding: 4px 0 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+.p-btn {
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 7.5px;
+  text-align: center;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  color: var(--color-text-primary);
+}
+.p-btn-primary {
+  background: var(--color-background-info);
+  color: var(--color-text-info);
+  border-color: transparent;
+}
+.p-btn-danger {
+  background: var(--color-background-danger);
+  color: var(--color-text-danger);
+  border-color: transparent;
+}
+.p-btn-warn {
+  background: var(--color-background-warning);
+  color: var(--color-text-warning);
+  border-color: transparent;
+}
+.p-divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 5px 0; }
+.p-total { font-weight: 500; font-size: 9.5px; display: flex; justify-content: space-between; padding: 4px 0 0; }
+.p-input { 
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: 4px;
+  padding: 3px 5px;
+  font-size: 8px;
+  width: 100%;
+  margin-top: 3px;
+  color: var(--color-text-primary);
+}
+.p-error { font-size: 7.5px; color: var(--color-text-danger); padding: 2px 0; }
+.p-warn-inline { font-size: 7.5px; color: var(--color-text-warning); padding: 2px 0; }
+
+.timeline-row { display: flex; align-items: center; gap: 3px; margin: 3px 0; font-size: 7.5px; }
+.timeline-label { width: 32px; color: var(--color-text-secondary); font-size: 7px; flex-shrink: 0; }
+.timeline-bar { height: 12px; border-radius: 3px; display: flex; align-items: center; padding: 0 4px; font-size: 7px; font-weight: 500; flex: 1; }
+.bar-occ   { background: #dbeafe; color: #1e40af; }
+.bar-vacant { background: var(--color-background-secondary); color: var(--color-text-tertiary); }
+.bar-maint { background: #fef3c7; color: #92400e; }
+.bar-event { background: #f3e8ff; color: #6b21a8; }
+
+.slider-row { display: flex; align-items: center; gap: 4px; margin: 3px 0; font-size: 7.5px; }
+.slider-track { flex: 1; height: 3px; background: var(--color-border-tertiary); border-radius: 2px; position: relative; }
+.slider-fill { height: 100%; background: var(--color-text-info); border-radius: 2px; }
+.slider-thumb { width: 8px; height: 8px; border-radius: 50%; background: var(--color-text-info); position: absolute; top: -2.5px; }
+
+.counter-row { display: flex; align-items: center; justify-content: space-between; margin: 3px 0; font-size: 8px; }
+.counter-btns { display: flex; align-items: center; gap: 4px; }
+.c-btn { width: 16px; height: 16px; border-radius: 50%; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-secondary); display: flex; align-items: center; justify-content: center; font-size: 9px; }
+.c-val { font-weight: 500; min-width: 20px; text-align: center; }
+
+.checklist-item { display: flex; align-items: center; gap: 5px; padding: 2px 0; font-size: 8px; }
+.checkbox { width: 9px; height: 9px; border: 0.5px solid var(--color-border-secondary); border-radius: 2px; flex-shrink: 0; background: var(--color-background-secondary); }
+.checkbox.checked { background: var(--color-text-info); border-color: var(--color-text-info); }
+
+.stepper-dots { display: flex; gap: 4px; justify-content: center; margin: 4px 0; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--color-border-secondary); }
+.dot.active { background: var(--color-text-info); }
+
+.alert-box {
+  border-radius: 5px;
+  padding: 5px 7px;
+  font-size: 8px;
+  margin: 4px 0;
+}
+.alert-err { background: var(--color-background-danger); color: var(--color-text-danger); border: 0.5px solid var(--color-border-danger, var(--color-text-danger)); }
+.alert-warn { background: var(--color-background-warning); color: var(--color-text-warning); }
+.alert-info { background: var(--color-background-info); color: var(--color-text-info); }
+.alert-success { background: var(--color-background-success); color: var(--color-text-success); }
+
+.big-icon { font-size: 22px; display: block; text-align: center; margin: 12px 0 4px; }
+.empty-msg { font-size: 8px; color: var(--color-text-secondary); text-align: center; padding: 4px 8px; line-height: 1.6; }
+
+.drawer-overlay {
+  background: rgba(0,0,0,0.25);
+  margin: -6px;
+  padding: 6px;
+}
+.drawer {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: 6px 6px 0 0;
+  padding: 6px;
+  margin-top: 24px;
+}
+.drawer-handle { width: 24px; height: 2px; background: var(--color-border-secondary); border-radius: 1px; margin: 0 auto 6px; }
+
+.desc { font-size: 11px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1rem; }
+</style>
+
+<h2 class="sr-only">Musasa Hills Lodge App — complete wireframe blueprint</h2>
+
+<p class="section-header">Musasa Hills Vertical Accordion</p>
+<p class="desc">Accordion is strictly vertical and uses no chevrons. Brand palette is white, gold, green, and very light grey (25% opacity). Device shell is set to 167.7 × 78 × 9.1 mm reference width.</p>
+<div class="mh-accordion">
+  <details open>
+    <summary>Stay Spaces</summary>
+    <div class="acc-body">
+      Curated room and view media from the current project image library.
+      <div class="acc-gallery">
+        <img src="assets/images/DSC08235.JPG" alt="Musasa Hills image 1">
+        <img src="assets/images/DSC08241.JPG" alt="Musasa Hills image 2">
+        <img src="assets/images/DSC08357.JPG" alt="Musasa Hills image 3">
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary>Experiences</summary>
+    <div class="acc-body">
+      Activities and event highlights wired for expandable sections without icon toggles.
+      <div class="acc-gallery">
+        <img src="assets/images/DSC08274.JPG" alt="Musasa Hills image 4">
+        <img src="assets/images/DSC08324.JPG" alt="Musasa Hills image 5">
+        <img src="assets/images/DSC08398.JPG" alt="Musasa Hills image 6">
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary>Guest Journey</summary>
+    <div class="acc-body">
+      Booking, arrival, and review flows grouped for clean vertical navigation.
+      <div class="acc-gallery">
+        <img src="assets/images/DSC08288.JPG" alt="Musasa Hills image 7">
+        <img src="assets/images/DSC08344.JPG" alt="Musasa Hills image 8">
+        <img src="assets/images/DSC08400.JPG" alt="Musasa Hills image 9">
+      </div>
+    </div>
+  </details>
+</div>
+
+<!-- ===== GLOBAL SHELL ===== -->
+<p class="section-header">Global shell — layout structure</p>
+<p class="desc">Every screen shares this three-layer shell: fixed header (50px) · scrollable body · fixed bottom nav (65px). All content lives in the scrollable middle zone.</p>
+
+<div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:1.5rem">
+
+  <!-- Shell annotated -->
+  <div style="flex:1;min-width:180px">
+    <div class="phone" style="width:auto;max-width:220px">
+      <div class="phone-status"><span>9:41 AM</span><span>●●● WiFi 🔋</span></div>
+      <div style="background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:8px 10px;height:50px;display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:10px;font-weight:500">🏔 MUSASA HILLS</span>
+        <span style="font-size:8px"><span class="sync-dot sync-green"></span>SYNC OK</span>
+      </div>
+      <div style="min-height:200px;background:var(--color-background-primary);padding:8px 10px;font-size:8px;color:var(--color-text-secondary);display:flex;align-items:center;justify-content:center;text-align:center">
+        ↕ Scrollable content zone<br><span style="font-size:7px">overflow-y: scroll<br>-webkit-overflow-scrolling: touch</span>
+      </div>
+      <div style="background:var(--color-background-secondary);border-top:0.5px solid var(--color-border-tertiary);height:65px;display:flex;justify-content:space-around;align-items:center;padding:4px 0 8px">
+        <div class="phone-nav-item active"><img src="assets/icons/door.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Rooms</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/calendar.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Book</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/chart-bar.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Revenue</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/package.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Stock</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/car.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Transit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline header variant -->
+  <div style="flex:1;min-width:180px">
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">Header — offline state</div>
+    <div style="background:#fef3c7;border:0.5px solid #d97706;border-radius:6px;padding:7px 10px;height:50px;display:flex;align-items:center;justify-content:space-between;font-size:9px">
+      <span style="font-weight:500">🏔 MUSASA HILLS</span>
+      <span style="color:#92400e;font-size:8px"><span class="sync-dot sync-amber"></span>OFFLINE · 3 QUEUED</span>
+    </div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin:10px 0 6px">Header — server error</div>
+    <div style="background:#fee2e2;border:0.5px solid #dc2626;border-radius:6px;padding:7px 10px;height:50px;display:flex;align-items:center;justify-content:space-between;font-size:9px">
+      <span style="font-weight:500">🏔 MUSASA HILLS</span>
+      <span style="color:#991b1b;font-size:8px"><span class="sync-dot sync-red"></span>SERVER LOST</span>
+    </div>
+  </div>
+
+  <!-- Boot splash -->
+  <div style="flex:1;min-width:160px">
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">Boot / hydration splash</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41 AM</span><span>●●● 🔋</span></div>
+      <div class="phone-content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:280px">
+        <span style="font-size:22px;margin-bottom:8px">🏔</span>
+        <div style="font-size:10px;font-weight:500;margin-bottom:4px">MUSASA HILLS</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:12px">Lodge Management</div>
+        <div style="width:80%;height:3px;background:var(--color-background-secondary);border-radius:2px;overflow:hidden;margin-bottom:6px">
+          <div style="width:65%;height:100%;background:var(--color-text-info);border-radius:2px"></div>
+        </div>
+        <div style="font-size:7.5px;color:var(--color-text-secondary)">Loading local database…</div>
+        <div style="font-size:7px;color:var(--color-text-tertiary);margin-top:3px">Device: Samsung A14</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== TAB 1: ROOMS ===== -->
+<p class="section-header">Tab 1 — Rooms monitor</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr))">
+
+  <!-- 2A Room list -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 1A · Room list</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">ROOMS & BOOKING MONITOR</span></div>
+      <div class="phone-content">
+        <!-- Room 1 -->
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px;margin-bottom:5px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+            <span style="font-size:8.5px;font-weight:500">Room 1 · Luxury Double</span>
+            <span class="p-tag tag-dirty">DIRTY</span>
+          </div>
+          <div class="p-row"><span class="p-label">Booking</span><span style="font-size:8px;color:#d97706">Check-out today ⚠</span></div>
+          <div class="p-row"><span class="p-label">Guest</span><span class="p-val">J. Smith</span></div>
+          <div class="p-row"><span class="p-label">Open tab</span><span class="p-val">$145.00</span></div>
+          <div style="display:flex;gap:3px;margin-top:4px">
+            <div class="p-btn" style="flex:1">View tab</div>
+            <div class="p-btn p-btn-primary" style="flex:1">Billing</div>
+          </div>
+        </div>
+        <!-- Room 2 -->
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px;margin-bottom:5px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+            <span style="font-size:8.5px;font-weight:500">Room 2 · Luxury Double</span>
+            <span class="p-tag tag-clean">CLEAN</span>
+          </div>
+          <div class="p-row"><span class="p-label">Booking</span><span style="color:var(--color-text-secondary)">Vacant ○</span></div>
+          <div class="p-btn p-btn-primary">+ Walk-in / assign booking</div>
+        </div>
+        <!-- Room 4 -->
+        <div style="border:0.5px solid #d97706;border-radius:5px;padding:5px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+            <span style="font-size:8.5px;font-weight:500">Room 4 · Executive Suite</span>
+            <span class="p-tag tag-maint">MAINT</span>
+          </div>
+          <div class="p-row"><span class="p-label">Issue</span><span style="font-size:8px">Leaking shower</span></div>
+          <div class="p-btn">View ticket</div>
+        </div>
+      </div>
+      <div class="phone-nav">
+        <div class="phone-nav-item active"><img src="assets/icons/door.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Rooms</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/calendar.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Book</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/chart-bar.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Revenue</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/package.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Stock</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/car.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Transit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1B Guest tab ledger -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 1B · Guest tab ledger</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span style="font-size:8.5px;color:var(--color-text-info)">← Back</span><span class="phone-header-title">ROOM 1 · GUEST TAB</span></div>
+      <div class="phone-content">
+        <div style="font-size:9px;font-weight:500;margin-bottom:4px">J. Smith — 2 nights @ $120</div>
+        <p class="p-section">Current charges</p>
+        <div class="p-row"><span class="p-label">2× Accommodation</span><span class="p-val">$240.00</span></div>
+        <div class="p-row"><span class="p-label">Transport Zone 1</span><span class="p-val">$20.00</span></div>
+        <div class="p-row"><span class="p-label">Express Refresh</span><span class="p-val">$15.00</span></div>
+        <div class="p-row"><span class="p-label">Bar: 2× sodas</span><span class="p-val">$10.00</span></div>
+        <hr class="p-divider">
+        <div class="p-total"><span>Running total</span><span>$285.00</span></div>
+        <p class="p-section" style="margin-top:6px">Quick charge</p>
+        <div style="display:flex;gap:3px;margin-bottom:3px">
+          <div class="p-input" style="flex:2;display:flex;align-items:center">Category ▾</div>
+          <div class="p-input" style="flex:1;display:flex;align-items:center">$0.00</div>
+        </div>
+        <div class="p-btn p-btn-primary">+ Post charge to tab</div>
+        <div class="p-btn p-btn-danger" style="margin-top:3px">💳 Clear / Mark paid</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1C Checkout billing -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 1C · Checkout & billing</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span style="font-size:8.5px;color:var(--color-text-info)">← Back</span><span class="phone-header-title">GUEST CHECKOUT</span></div>
+      <div class="phone-content">
+        <div style="font-size:8.5px;font-weight:500;margin-bottom:1px">Room 1 · J. Smith</div>
+        <div style="font-size:7.5px;color:var(--color-text-secondary);margin-bottom:6px">May 17–19 · 2 nights</div>
+        <p class="p-section">Final statement</p>
+        <div class="p-row"><span class="p-label">2× Nights ($120)</span><span>$240.00</span></div>
+        <div class="p-row"><span class="p-label">Transport Z1</span><span>$20.00</span></div>
+        <div class="p-row"><span class="p-label">Express Refresh</span><span>$15.00</span></div>
+        <div class="p-row"><span class="p-label">Bar charges</span><span>$10.00</span></div>
+        <hr class="p-divider">
+        <div class="p-total"><span>TOTAL OUTSTANDING</span><span style="color:var(--color-text-info)">$285.00</span></div>
+        <p class="p-section" style="margin-top:6px">Payment method</p>
+        <div class="p-input" style="display:flex;align-items:center">Card (on-premises) ▾</div>
+        <div class="p-btn p-btn-primary" style="margin-top:6px">💳 Process checkout & close</div>
+        <div style="font-size:7px;color:var(--color-text-tertiary);margin-top:3px;line-height:1.4">Resets room to Vacant Dirty</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1D Housekeeping -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 1D · Housekeeping dashboard</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">HOUSEKEEPING ASSIGNMENTS</span></div>
+      <div class="phone-content">
+        <div style="border:0.5px solid #dc2626;border-radius:5px;padding:5px;margin-bottom:5px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+            <span style="font-size:8.5px;font-weight:500">Room 1</span><span class="p-tag tag-dirty">DIRTY</span></div>
+          <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:4px">Request: Express Refresh</div>
+          <div class="checklist-item"><div class="checkbox"></div><span>Empty waste receptacles</span></div>
+          <div class="checklist-item"><div class="checkbox"></div><span>Swap bath towels</span></div>
+          <div class="checklist-item"><div class="checkbox"></div><span>Refresh bed layout</span></div>
+          <div class="p-btn p-btn-primary" style="margin-top:4px">✓ Complete (+$15.00)</div>
+        </div>
+        <div style="border:0.5px solid #16a34a;border-radius:5px;padding:5px;margin-bottom:5px">
+          <div style="display:flex;justify-content:space-between">
+            <span style="font-size:8.5px;font-weight:500">Room 2</span><span class="p-tag tag-clean">CLEAN</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);margin-top:2px">Inspected · ready for guest</div>
+        </div>
+        <div style="border:0.5px solid #d97706;border-radius:5px;padding:5px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+            <span style="font-size:8.5px;font-weight:500">Room 4</span><span class="p-tag tag-maint">BLOCKED</span></div>
+          <div style="font-size:7.5px;margin-bottom:3px">⚠ Maintenance ticket active<br>Task: Replace leaking tap</div>
+          <div class="p-btn p-btn-warn">Mark resolved → Vacant Dirty</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== TAB 2: BOOKINGS ===== -->
+<p class="section-header">Tab 2 — Booking workspace & calendar</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr))">
+
+  <!-- 2A Timeline -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 2A · Day timeline</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">BOOKING TIMELINE</span><span style="font-size:8px">‹ May 23 ›</span></div>
+      <div class="phone-content">
+        <div class="timeline-row"><span class="timeline-label">Rm 1</span><div class="timeline-bar bar-occ">SMITH</div></div>
+        <div class="timeline-row"><span class="timeline-label">Rm 2</span><div class="timeline-bar bar-vacant">vacant</div></div>
+        <div class="timeline-row"><span class="timeline-label">Rm 3</span><div class="timeline-bar bar-occ" style="width:60%">KUDI (long)</div></div>
+        <div class="timeline-row"><span class="timeline-label">Rm 4</span><div class="timeline-bar bar-maint">MAINT BLOCK</div></div>
+        <div class="timeline-row"><span class="timeline-label">Rm 5</span><div class="timeline-bar bar-vacant">vacant</div></div>
+        <div class="timeline-row"><span class="timeline-label">Rm 6</span><div class="timeline-bar bar-occ">NDLOVU</div></div>
+        <hr class="p-divider" style="margin:8px 0 4px">
+        <div style="display:flex;gap:3px">
+          <div class="p-input" style="flex:1;display:flex;align-items:center;font-size:7.5px">Go to date…</div>
+          <div class="p-btn p-btn-primary" style="flex:1;margin-top:0">+ New reservation</div>
+        </div>
+      </div>
+      <div class="phone-nav">
+        <div class="phone-nav-item"><img src="assets/icons/door.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Rooms</span></div>
+        <div class="phone-nav-item active"><img src="assets/icons/calendar.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Book</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/chart-bar.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Revenue</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/package.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Stock</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/car.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Transit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2B New reservation -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 2B · New reservation form</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span style="font-size:8.5px;color:var(--color-text-danger)">✕ Cancel</span><span class="phone-header-title">NEW RESERVATION</span></div>
+      <div class="phone-content">
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:3px">Guest name</div>
+        <div class="p-input">Alex Phiri</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin:4px 0 2px">Room</div>
+        <div class="p-input" style="display:flex;align-items:center">Room 2 · Luxury Double ▾</div>
+        <div style="display:flex;gap:4px;margin-top:4px">
+          <div style="flex:1"><div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Check-in</div><div class="p-input">2026-05-19</div></div>
+          <div style="flex:1"><div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Check-out</div><div class="p-input">2026-05-22</div></div>
+        </div>
+        <p class="p-section" style="margin-top:5px">External visitors</p>
+        <div class="counter-row"><span>Head count (max +4)</span><div class="counter-btns"><div class="c-btn">−</div><span class="c-val">0</span><div class="c-btn">+</div></div></div>
+        <p class="p-section" style="margin-top:4px">Adults-only policy gate</p>
+        <div class="checklist-item" style="align-items:flex-start"><div class="checkbox" style="margin-top:1px"></div><span style="font-size:7.5px;line-height:1.4">I verify no children or pets. Check-in refused & deposit forfeited if violated.</span></div>
+        <p class="p-section" style="margin-top:5px">Auto-calculated pricing</p>
+        <div class="p-row"><span class="p-label">3 nights @ $120</span><span>$360.00</span></div>
+        <div class="p-row"><span class="p-label">3-day tier (10% disc)</span><span style="color:var(--color-text-success)">−$36.00</span></div>
+        <div class="p-total"><span>Estimate</span><span style="color:var(--color-text-info)">$324.00</span></div>
+        <div class="p-btn p-btn-primary" style="margin-top:6px">🔒 Lock & broadcast</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2C Form validation errors -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 2C · Inline validation errors</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span style="font-size:8.5px;color:var(--color-text-danger)">✕ Cancel</span><span class="phone-header-title">NEW RESERVATION</span></div>
+      <div class="phone-content">
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Guest name</div>
+        <div class="p-input" style="border-color:#dc2626">   </div>
+        <div class="p-error">⚠ Guest name is required</div>
+        <div style="display:flex;gap:4px;margin-top:4px">
+          <div style="flex:1"><div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Check-in</div><div class="p-input">2026-05-22</div></div>
+          <div style="flex:1"><div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Check-out</div><div class="p-input" style="border-color:#dc2626">2026-05-19</div></div>
+        </div>
+        <div class="p-error">⚠ Check-out must be after check-in</div>
+        <div class="checklist-item" style="margin-top:6px;align-items:flex-start"><div class="checkbox" style="margin-top:1px"></div><span style="font-size:7.5px;line-height:1.4">Adults-only policy acknowledgment</span></div>
+        <div class="p-warn-inline">⚠ You must confirm this policy</div>
+        <div class="p-btn" style="margin-top:8px;opacity:0.45;cursor:not-allowed">🔒 Lock & broadcast (disabled)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2D Policy rejection -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 2D · Policy violation / rejection</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span style="font-size:8.5px;color:var(--color-text-info)">← Cancel</span><span class="phone-header-title">REJECT CHECK-IN</span></div>
+      <div class="phone-content">
+        <div style="font-size:8.5px;font-weight:500;margin-bottom:5px">Room 5 · T. Phiri</div>
+        <p class="p-section">Rejection reason</p>
+        <div class="checklist-item" style="margin-top:4px"><div class="checkbox checked"></div><span>Guest arrived with child under 18</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Guest arrived with pet/animal</span></div>
+        <p class="p-section" style="margin-top:6px">Policy enforcement</p>
+        <div class="checklist-item" style="margin-top:4px"><div class="checkbox checked"></div><span>Forfeit booking deposit</span></div>
+        <div class="checklist-item"><div class="checkbox checked"></div><span>Log violation in guest history</span></div>
+        <div class="alert-box alert-warn" style="margin-top:6px">Room reverts to Vacant Clean. Deposit is retained per signed terms.</div>
+        <div class="p-btn p-btn-danger" style="margin-top:6px">🚫 Enforce refusal & free room</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2E Online reservations queue -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 2E · Online bookings queue</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">ONLINE RESERVATIONS</span></div>
+      <div class="phone-content">
+        <div style="display:flex;gap:3px;margin-bottom:8px">
+          <div class="p-btn p-btn-primary" style="flex:1;margin:0">Pending deposit</div>
+          <div class="p-btn" style="flex:1;margin:0">Confirmed</div>
+        </div>
+        <div style="border:0.5px solid #d97706;border-radius:5px;padding:5px;margin-bottom:5px">
+          <div style="font-size:8.5px;font-weight:500">M. Ndlovu · Rm 2</div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);margin-bottom:3px">Jun 12–15 · Deposit: $182.50</div>
+          <div class="alert-box alert-warn" style="padding:3px 5px">Waiting for gateway webhook…</div>
+          <div class="p-btn" style="margin-top:3px">Force manual override as paid</div>
+        </div>
+        <div style="border:0.5px solid #dc2626;border-radius:5px;padding:5px">
+          <div style="font-size:8.5px;font-weight:500">P. Khumalo · Rm 5</div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);margin-bottom:3px">Jun 18–20 · Deposit: $120.00</div>
+          <div class="alert-box alert-err" style="padding:3px 5px">Link expired (48h limit)</div>
+          <div class="p-btn p-btn-danger" style="margin-top:3px">🗑 Purge record</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2F Cancellation valid -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 2F · Cancellation (valid refund)</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span style="font-size:8.5px;color:var(--color-text-info)">← Back</span><span class="phone-header-title">CANCELLATION ENGINE</span></div>
+      <div class="phone-content">
+        <div style="font-size:8.5px;font-weight:500">M. Ndlovu · Jun 12 2026</div>
+        <div class="alert-box alert-success" style="margin:5px 0">Valid for refund (>24h) ✓</div>
+        <p class="p-section">Financial breakdown</p>
+        <div class="p-row"><span class="p-label">Deposit paid</span><span>$182.50</span></div>
+        <div class="p-row"><span class="p-label">15% cancellation fee</span><span style="color:#dc2626">−$54.75</span></div>
+        <hr class="p-divider">
+        <div class="p-row"><span class="p-label">Lodge retains</span><span class="p-val">$54.75</span></div>
+        <div class="p-row"><span class="p-label">Refund to guest</span><span style="color:var(--color-text-success)">$127.75</span></div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin:5px 0 3px">Reason</div>
+        <div class="p-input" style="display:flex;align-items:center">Flight scheduling changes ▾</div>
+        <div class="p-btn p-btn-primary" style="margin-top:6px">💸 Initiate refund</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2G Cancellation forfeited -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 2G · Cancellation (forfeited — late)</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span style="font-size:8.5px;color:var(--color-text-info)">← Back</span><span class="phone-header-title">LATE CANCELLATION</span></div>
+      <div class="phone-content">
+        <div style="font-size:8.5px;font-weight:500">J. Smith · Starts tomorrow</div>
+        <div class="alert-box alert-err" style="margin:5px 0">⚠ Within 24h non-refund zone</div>
+        <p class="p-section">Enforcement summary</p>
+        <div class="p-row"><span class="p-label">Deposit paid</span><span>$145.00</span></div>
+        <div class="p-row"><span class="p-label">Refund eligibility</span><span style="color:#dc2626">$0.00</span></div>
+        <div class="p-row"><span class="p-label">Lodge retains</span><span style="color:var(--color-text-success)">$145.00</span></div>
+        <div class="alert-box alert-info" style="margin:5px 0;font-size:7.5px">Customer breached the 24h threshold. Full deposit retained as loss coverage.</div>
+        <div class="p-btn p-btn-danger" style="margin-top:4px">🔒 Confirm & forfeit</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2H Visitor cap breach -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 2H · Visitor capacity breach</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">CAPACITY ERROR</span></div>
+      <div class="phone-content" style="display:flex;flex-direction:column;align-items:center;padding:12px 8px">
+        <span style="font-size:20px;margin-bottom:6px">🚨</span>
+        <div style="font-size:9px;font-weight:500;margin-bottom:6px;text-align:center">Maximum visitor limit reached</div>
+        <div style="width:100%">
+          <div class="p-row"><span class="p-label">Current on-premises</span><span class="p-val">3 / 4</span></div>
+          <div class="p-row"><span class="p-label">Requested addition</span><span class="p-val">+2</span></div>
+          <div class="p-row"><span class="p-label" style="color:#dc2626">Resulting total</span><span style="color:#dc2626;font-weight:500">5 / 4 ✕</span></div>
+        </div>
+        <div class="alert-box alert-err" style="width:100%;margin-top:6px;text-align:left">Cannot admit more external guests. Protect resident privacy.</div>
+        <div class="p-btn" style="width:100%;margin-top:8px">← Return to workspace</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2I Wedding venue block -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 2I · Wedding / event block</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span style="font-size:8.5px;color:var(--color-text-danger)">✕ Cancel</span><span class="phone-header-title">💒 EVENT BLOCK</span></div>
+      <div class="phone-content">
+        <div class="p-input" style="margin-bottom:3px">Event host: Chitate Wedding</div>
+        <div style="display:flex;gap:3px">
+          <div class="p-input" style="flex:1">2026-10-10</div>
+          <div class="p-input" style="flex:1">2 nights</div>
+        </div>
+        <p class="p-section" style="margin-top:5px">Room allotment</p>
+        <div class="checklist-item" style="margin-top:3px"><div class="checkbox checked"></div><span style="font-weight:500">All 6 rooms — full buyout</span></div>
+        <p class="p-section" style="margin-top:5px">Capacity override</p>
+        <div class="checklist-item" style="margin-top:3px"><div class="checkbox checked"></div><span style="font-size:7.5px">Suspend +4 cap · Event max: 100</span></div>
+        <p class="p-section" style="margin-top:5px">Contract total</p>
+        <div class="p-row"><span class="p-label">Venue hire</span><span>$1,500</span></div>
+        <div class="p-row"><span class="p-label">6 rooms × 2 nights</span><span>$1,440</span></div>
+        <div class="p-row"><span class="p-label">F&B catering</span><span>$2,625</span></div>
+        <div class="p-total"><span>Total</span><span style="color:var(--color-text-info)">$5,565</span></div>
+        <div class="p-btn p-btn-primary" style="margin-top:6px">🔒 Lock venue & issue invoice</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== TAB 3: REVENUE ===== -->
+<p class="section-header">Tab 3 — Revenue analytics & yield engine</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr))">
+
+  <!-- 3A Rate sliders -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 3A · Rate adjustment controls</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">REVENUE & YIELD MGMT</span></div>
+      <div class="phone-content">
+        <p class="p-section">Dynamic base rate</p>
+        <div class="slider-row" style="margin-top:4px"><div class="slider-track" style="flex:1"><div class="slider-fill" style="width:60%"></div><div class="slider-thumb" style="left:57%"></div></div><span style="min-width:36px;text-align:right;font-weight:500">$120</span></div>
+        <div style="font-size:7.5px;color:var(--color-text-secondary);margin-bottom:5px">Floor: $75.00 minimum</div>
+        <p class="p-section">Package discounts</p>
+        <div style="font-size:8px;margin-top:3px">3 days<div class="slider-row"><div class="slider-track" style="flex:1"><div class="slider-fill" style="width:25%"></div><div class="slider-thumb" style="left:22%"></div></div><span style="min-width:24px;text-align:right">10%</span></div></div>
+        <div style="font-size:8px;margin-top:2px">1 week<div class="slider-row"><div class="slider-track" style="flex:1"><div class="slider-fill" style="width:35%"></div><div class="slider-thumb" style="left:32%"></div></div><span style="min-width:24px;text-align:right">15%</span></div></div>
+        <div style="font-size:8px;margin-top:2px">2 weeks<div class="slider-row"><div class="slider-track" style="flex:1"><div class="slider-fill" style="width:45%"></div><div class="slider-thumb" style="left:42%"></div></div><span style="min-width:24px;text-align:right">20%</span></div></div>
+        <div style="font-size:8px;margin-top:2px">1 month<div class="slider-row"><div class="slider-track" style="flex:1"><div class="slider-fill" style="width:55%"></div><div class="slider-thumb" style="left:52%"></div></div><span style="min-width:24px;text-align:right">30%</span></div></div>
+        <p class="p-section" style="margin-top:5px">Housekeeping prices</p>
+        <div class="p-row"><span class="p-label">Full turn-down</span><div class="p-input" style="width:42px;padding:2px 4px">$30</div></div>
+        <div class="p-row"><span class="p-label">Express refresh</span><div class="p-input" style="width:42px;padding:2px 4px">$15</div></div>
+        <div class="p-row"><span class="p-label">Linen swap</span><div class="p-input" style="width:42px;padding:2px 4px">$10</div></div>
+        <div class="p-btn p-btn-primary" style="margin-top:6px">📡 Commit & push valuations</div>
+      </div>
+      <div class="phone-nav">
+        <div class="phone-nav-item"><img src="assets/icons/door.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Rooms</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/calendar.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Book</span></div>
+        <div class="phone-nav-item active"><img src="assets/icons/chart-bar.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Revenue</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/package.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Stock</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/car.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Transit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3B Revenue projections -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 3B · Revenue projections</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">PROJECTIONS · NEXT 30 DAYS</span></div>
+      <div class="phone-content">
+        <div style="background:var(--color-background-info);border-radius:6px;padding:8px;text-align:center;margin-bottom:8px">
+          <div style="font-size:7.5px;color:var(--color-text-info);margin-bottom:2px">Total predictive yield</div>
+          <div style="font-size:16px;font-weight:500;color:var(--color-text-info)">$24,350</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:8px">
+          <div style="background:var(--color-background-success);border-radius:5px;padding:5px;text-align:center">
+            <div style="font-size:7px;color:var(--color-text-success)">Guaranteed</div>
+            <div style="font-size:10px;font-weight:500;color:var(--color-text-success)">$9,000</div>
+          </div>
+          <div style="background:var(--color-background-secondary);border-radius:5px;padding:5px;text-align:center">
+            <div style="font-size:7px;color:var(--color-text-secondary)">Projected</div>
+            <div style="font-size:10px;font-weight:500">$15,350</div>
+          </div>
+        </div>
+        <p class="p-section">Revenue split</p>
+        <div class="p-row"><span class="p-label">Accommodation (65%)</span><span>$7,200</span></div>
+        <div class="p-row"><span class="p-label">Food & beverage</span><span>$4,800</span></div>
+        <div class="p-row"><span class="p-label">Transit operations</span><span>$2,100</span></div>
+        <div class="p-row"><span class="p-label">Housekeeping upsells</span><span>$1,250</span></div>
+        <div class="p-btn p-btn-danger" style="margin-top:8px">🌙 Run midnight audit</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3C Floor guardrail error -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 3C · Floor price guardrail error</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">RATE ADJUSTMENT ERROR</span></div>
+      <div class="phone-content" style="display:flex;flex-direction:column;align-items:center;padding:16px 8px;text-align:center">
+        <span style="font-size:20px;margin-bottom:6px">🔒</span>
+        <div style="font-size:9px;font-weight:500;margin-bottom:4px">Pricing floor violation</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:8px;line-height:1.5">You entered <span style="color:#dc2626;font-weight:500">$65.00</span>.<br>Room rates cannot drop below <span style="font-weight:500">$75.00</span>.</div>
+        <div class="alert-box alert-err" style="width:100%;text-align:left">Input reset to $75.00. Adjust above the floor to continue.</div>
+        <div class="p-btn" style="width:100%;margin-top:8px">← Back to controls</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D Night audit confirmation -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 3D · Night audit confirmation</div>
+    <div class="phone">
+      <div class="phone-status"><span>00:01</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">MIDNIGHT AUDIT</span></div>
+      <div class="phone-content">
+        <div class="alert-box alert-info" style="margin-bottom:6px">Locking all transactions for May 23, 2026</div>
+        <p class="p-section">Today's summary</p>
+        <div class="p-row"><span class="p-label">Accommodation revenue</span><span>$480.00</span></div>
+        <div class="p-row"><span class="p-label">Transport revenue</span><span>$60.00</span></div>
+        <div class="p-row"><span class="p-label">Housekeeping charges</span><span>$30.00</span></div>
+        <div class="p-row"><span class="p-label">Rooms occupied</span><span>4 / 6</span></div>
+        <hr class="p-divider">
+        <div class="p-total"><span>Day total</span><span style="color:var(--color-text-success)">$570.00</span></div>
+        <div class="p-row" style="margin-top:4px"><span class="p-label">DB backup</span><span style="color:var(--color-text-success)">✓ lodge_2026-05-23.json</span></div>
+        <div class="p-btn p-btn-primary" style="margin-top:6px">✓ Confirm & lock day</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== TAB 4: STOCK ===== -->
+<p class="section-header">Tab 4 — Stock & kitchen logistics</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr))">
+
+  <!-- 4A Empty state -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 4A · Empty / no audit yet</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">WEEKLY INVENTORY</span></div>
+      <div class="phone-content" style="text-align:center">
+        <div style="display:flex;gap:3px;margin-bottom:12px">
+          <div class="p-btn p-btn-primary" style="flex:1;margin:0">Stock entry</div>
+          <div class="p-btn" style="flex:1;margin:0">Purchasing run</div>
+        </div>
+        <span class="big-icon">📦</span>
+        <div class="empty-msg">No physical count recorded yet.<br>Begin the Sunday audit to generate a purchasing matrix.</div>
+        <div class="p-btn p-btn-primary" style="margin-top:8px">+ Begin Sunday count</div>
+      </div>
+      <div class="phone-nav">
+        <div class="phone-nav-item"><img src="assets/icons/door.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Rooms</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/calendar.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Book</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/chart-bar.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Revenue</span></div>
+        <div class="phone-nav-item active"><img src="assets/icons/package.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Stock</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/car.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Transit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4B Count form -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 4B · Physical count form</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">SUNDAY STOCKTAKE</span></div>
+      <div class="phone-content">
+        <div style="display:flex;gap:3px;margin-bottom:8px">
+          <div class="p-btn p-btn-primary" style="flex:1;margin:0">Stock entry</div>
+          <div class="p-btn" style="flex:1;margin:0">Purchasing run</div>
+        </div>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px;margin-bottom:5px">
+          <div style="font-size:8.5px;font-weight:500;margin-bottom:2px">Tonic water (can) · BAR</div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);margin-bottom:4px">Expected ledger: 48</div>
+          <div class="counter-row"><span>Counted</span><div class="counter-btns"><div class="c-btn">−</div><span class="c-val" style="color:#dc2626">32</span><div class="c-btn">+</div></div></div>
+          <div style="font-size:7.5px;color:#dc2626">Deficit: −16</div>
+        </div>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px;margin-bottom:5px">
+          <div style="font-size:8.5px;font-weight:500;margin-bottom:2px">Coffee beans (bag) · KITCHEN</div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);margin-bottom:4px">Expected: 10</div>
+          <div class="counter-row"><span>Counted</span><div class="counter-btns"><div class="c-btn">−</div><span class="c-val" style="color:#d97706">9</span><div class="c-btn">+</div></div></div>
+        </div>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px">
+          <div style="font-size:8.5px;font-weight:500;margin-bottom:2px">Laundry detergent · OPS</div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);margin-bottom:4px">Expected: 4</div>
+          <div class="counter-row"><span>Counted</span><div class="counter-btns"><div class="c-btn">−</div><span class="c-val" style="color:#dc2626">1</span><div class="c-btn">+</div></div></div>
+          <div style="font-size:7.5px;color:#dc2626">Deficit: −3</div>
+        </div>
+        <div class="p-btn p-btn-primary" style="margin-top:6px">💾 Save audit</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4C Shopping run -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 4C · Auto shopping list</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">PURCHASING MATRIX</span></div>
+      <div class="phone-content">
+        <div style="display:flex;gap:3px;margin-bottom:8px">
+          <div class="p-btn" style="flex:1;margin:0">Stock entry</div>
+          <div class="p-btn p-btn-primary" style="flex:1;margin:0">Purchasing run</div>
+        </div>
+        <div style="font-size:7.5px;color:var(--color-text-secondary);margin-bottom:6px">Items below par baseline after today's audit:</div>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px;margin-bottom:4px">
+          <div class="checklist-item"><div class="checkbox"></div><span style="font-weight:500">Tonic water (can)</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);padding-left:14px">Deficit: 16 · Order target: 24</div>
+        </div>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px;margin-bottom:4px">
+          <div class="checklist-item"><div class="checkbox"></div><span style="font-weight:500">Coffee beans (bag)</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);padding-left:14px">Deficit: 1 · Order target: 3</div>
+        </div>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px;margin-bottom:6px">
+          <div class="checklist-item"><div class="checkbox"></div><span style="font-weight:500">Laundry detergent (kg)</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);padding-left:14px">Deficit: 3 · Order target: 5</div>
+        </div>
+        <div class="p-btn">📋 Export to local disk</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4D Wedding BEO run sheet -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 4D · Wedding BEO run sheet</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">BEO RUN SHEET</span></div>
+      <div class="phone-content">
+        <div style="font-size:8.5px;font-weight:500;margin-bottom:1px">Chitate Wedding · Day 2 (Main)</div>
+        <div style="font-size:7.5px;color:var(--color-text-secondary);margin-bottom:6px">Oct 10, 2026</div>
+        <div class="p-section">08:00 · Housekeeping</div>
+        <div class="checklist-item" style="margin-top:3px"><div class="checkbox checked"></div><span>Deep clean Room 1 (bridal suite)</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Extra linen to Rooms 2 & 3</span></div>
+        <div class="p-section" style="margin-top:5px">11:00 · Vendor access</div>
+        <div class="checklist-item" style="margin-top:3px"><div class="checkbox"></div><span>Decor team (2 vehicles)</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Sound tech (Thabo approved)</span></div>
+        <div class="p-section" style="margin-top:5px">15:30 · Kitchen dispatch</div>
+        <div class="checklist-item" style="margin-top:3px"><div class="checkbox"></div><span>Pre-heat ovens for carving</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Ice down 120× toast beverages</span></div>
+        <div class="p-btn p-btn-primary" style="margin-top:8px">💾 Save progress</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== TAB 5: TRANSIT ===== -->
+<p class="section-header">Tab 5 — Transit & visitor gatehouse</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr))">
+
+  <!-- 5A Dispatch -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 5A · Vehicle dispatch panel</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">SHUTTLE DISPATCH</span></div>
+      <div class="phone-content">
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Destination zone</div>
+        <div class="p-input" style="display:flex;align-items:center;margin-bottom:5px">Zone 1 · Airport ($20) ▾</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Charge to room</div>
+        <div class="p-input" style="display:flex;align-items:center;margin-bottom:5px">Room 2 · Kudi ▾</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Driver</div>
+        <div class="p-input" style="display:flex;align-items:center;margin-bottom:8px">Samuel ▾</div>
+        <div style="border:0.5px solid #16a34a;border-radius:5px;padding:5px;margin-bottom:6px">
+          <div style="font-size:8px;font-weight:500;margin-bottom:3px">Visitor radar</div>
+          <div class="p-row"><span class="p-label">External head count</span><span class="p-val">2 / 4</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-success);margin-top:2px">✓ Safety guardrail clear</div>
+        </div>
+        <div class="p-btn p-btn-primary">🚀 Launch vehicle & post fare</div>
+      </div>
+      <div class="phone-nav">
+        <div class="phone-nav-item"><img src="assets/icons/door.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Rooms</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/calendar.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Book</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/chart-bar.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Revenue</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/package.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Stock</span></div>
+        <div class="phone-nav-item active"><img src="assets/icons/car.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Transit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5B Trip log -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 5B · Today's trip log</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">TODAY'S VEHICLE LOG</span></div>
+      <div class="phone-content">
+        <div style="border:0.5px solid #16a34a;border-radius:5px;padding:5px;margin-bottom:5px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+            <span style="font-size:8.5px;font-weight:500">Rm 5 → Zone 1 (Airport)</span>
+            <span class="p-tag" style="background:#d1fae5;color:#065f46">DONE</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary)">Driver: Samuel · $20.00</div>
+        </div>
+        <div style="border:0.5px solid var(--color-text-info);border-radius:5px;padding:5px;margin-bottom:5px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+            <span style="font-size:8.5px;font-weight:500">Rm 2 → Zone 2 (Town)</span>
+            <span class="p-tag" style="background:#dbeafe;color:#1e40af">EN ROUTE</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary)">Driver: Thabo · $35.00</div>
+        </div>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+            <span style="font-size:8.5px;font-weight:500">Rm 3 → Zone 1 (Airport)</span>
+            <span class="p-tag" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">PENDING</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary)">Driver: Samuel · $20.00</div>
+        </div>
+        <div class="p-btn" style="margin-top:8px">+ New dispatch</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5C Zone picker drawer -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 5C · Bottom drawer picker (all dropdowns)</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">SHUTTLE DISPATCH</span></div>
+      <div class="phone-content" style="padding:0;position:relative">
+        <div style="padding:6px;opacity:0.3;font-size:8px">Background content…</div>
+        <div class="drawer-overlay">
+          <div class="drawer">
+            <div class="drawer-handle"></div>
+            <div style="font-size:9px;font-weight:500;margin-bottom:8px">Select destination zone</div>
+            <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;overflow:hidden">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 8px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:8.5px">
+                <span>Zone 1 · Local / Airport</span><span style="color:var(--color-text-secondary)">$20</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 8px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:8.5px;background:var(--color-background-info)">
+                <span style="color:var(--color-text-info);font-weight:500">● Zone 2 · Town Centre</span><span style="color:var(--color-text-info)">$35</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 8px;font-size:8.5px">
+                <span>Zone 3 · Safari / Custom</span><span style="color:var(--color-text-secondary)">$60+</span></div>
+            </div>
+            <div style="display:flex;gap:4px;margin-top:8px">
+              <div class="p-btn" style="flex:1;margin:0">Cancel</div>
+              <div class="p-btn p-btn-primary" style="flex:1;margin:0">Apply</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5D Security gate log -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State 5D · Security / gate access log</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">GATE ACCESS LOG</span></div>
+      <div class="phone-content">
+        <div class="p-btn p-btn-primary" style="margin-bottom:8px">+ Log new visitor entry</div>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px;margin-bottom:4px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+            <span style="font-size:8.5px;font-weight:500">09:14 — Entry</span>
+            <span class="p-tag" style="background:#d1fae5;color:#065f46">CLEARED</span></div>
+          <div class="p-row"><span class="p-label">Visitor</span><span>B. Moyo (Room 3 guest)</span></div>
+          <div class="p-row"><span class="p-label">Vehicle reg</span><span>ABZ 4421</span></div>
+        </div>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+            <span style="font-size:8.5px;font-weight:500">11:30 — Entry</span>
+            <span class="p-tag" style="background:#dbeafe;color:#1e40af">ON-SITE</span></div>
+          <div class="p-row"><span class="p-label">Visitor</span><span>Delivery — Butcher's</span></div>
+          <div class="p-row"><span class="p-label">Vehicle reg</span><span>GAB 9910</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== SYSTEM / GLOBAL ===== -->
+<p class="section-header">System & global states</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr))">
+
+  <!-- Maintenance ticket -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State G1 · Log maintenance ticket</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span style="font-size:8.5px;color:var(--color-text-danger)">✕ Cancel</span><span class="phone-header-title">LOG MAINTENANCE</span></div>
+      <div class="phone-content">
+        <div style="font-size:8px;color:var(--color-text-secondary);margin-bottom:2px">Room</div>
+        <div class="p-input" style="display:flex;align-items:center;margin-bottom:6px">Room 4 · Executive Suite ▾</div>
+        <p class="p-section">Severity</p>
+        <div class="checklist-item" style="margin-top:4px"><div class="checkbox"></div><span>Low (cosmetic · can still book)</span></div>
+        <div class="checklist-item" style="margin-top:3px"><div class="checkbox checked"></div><span style="font-weight:500">Critical (block room immediately)</span></div>
+        <p class="p-section" style="margin-top:6px">Description</p>
+        <div class="p-input" style="height:34px;align-items:flex-start;padding-top:4px;margin-top:2px">Leaking shower cartridge…</div>
+        <div style="font-size:8px;color:var(--color-text-secondary);margin:5px 0 2px">Assign to</div>
+        <div class="p-input" style="display:flex;align-items:center">Thabo (Facilities) ▾</div>
+        <div class="p-btn p-btn-danger" style="margin-top:8px">🛠 Log ticket & force block room</div>
+        <div style="font-size:7px;color:var(--color-text-tertiary);margin-top:3px">Changes status to MAINTENANCE · locks calendar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conflict resolution -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State G2 · Data conflict resolution</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-amber"></span>CONFLICT</span></div>
+      <div class="phone-header"><span class="phone-header-title">DATA CONFLICT DESK</span></div>
+      <div class="phone-content">
+        <div class="alert-box alert-warn" style="margin-bottom:8px">Overlapping changes detected for Room 1</div>
+        <p class="p-section">Option A — Bar phone</p>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px;margin:4px 0 8px">
+          <div style="font-size:8px">Status: <span class="p-tag tag-occ">OCCUPIED</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);margin-top:2px">Tab charge: +$10.00 soda</div>
+        </div>
+        <p class="p-section">Option B — Clean tablet</p>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px;margin:4px 0 8px">
+          <div style="font-size:8px">Status: <span class="p-tag tag-dirty">VACANT DIRTY</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);margin-top:2px">Guest checkout confirmed</div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <div class="p-btn" style="flex:1;margin:0">Use option A</div>
+          <div class="p-btn p-btn-primary" style="flex:1;margin:0">Use option B</div>
+        </div>
+        <div class="p-btn" style="margin-top:4px">Manual override / edit disk</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff permissions -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State G3 · Staff login & role select</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span>●●● 🔋</span></div>
+      <div class="phone-header"><span class="phone-header-title">STAFF LOGIN</span></div>
+      <div class="phone-content" style="text-align:center">
+        <span style="font-size:22px;display:block;margin:10px 0 6px">🏔</span>
+        <div style="font-size:9px;font-weight:500;margin-bottom:12px">Select your role</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div class="p-btn" style="display:flex;align-items:center;gap:6px;justify-content:flex-start;padding:7px 10px"><span>👤</span><span>Admin / Manager</span></div>
+          <div class="p-btn" style="display:flex;align-items:center;gap:6px;justify-content:flex-start;padding:7px 10px"><span>🧹</span><span>Housekeeping / Cleaning</span></div>
+          <div class="p-btn" style="display:flex;align-items:center;gap:6px;justify-content:flex-start;padding:7px 10px"><span>🚗</span><span>Driver</span></div>
+        </div>
+        <div style="font-size:7px;color:var(--color-text-tertiary);margin-top:8px;line-height:1.5">Each role loads a filtered view.<br>All actions are audit-logged.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Driver-only view -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State G4 · Driver role — filtered view</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">SAMUEL · DRIVER</span></div>
+      <div class="phone-content">
+        <div class="alert-box alert-info" style="margin-bottom:6px">Driver view — financial data hidden</div>
+        <p class="p-section">My trips today</p>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:5px;margin-bottom:4px">
+          <div style="font-size:8.5px;font-weight:500">Rm 5 → Airport</div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary)">08:30 · Zone 1</div>
+          <div class="p-tag tag-clean" style="display:inline-block;margin-top:3px">COMPLETE</div>
+        </div>
+        <div style="border:0.5px solid var(--color-text-info);border-radius:5px;padding:5px">
+          <div style="font-size:8.5px;font-weight:500">Rm 3 → Airport</div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary)">13:00 · Zone 1</div>
+          <div class="p-tag tag-occ" style="display:inline-block;margin-top:3px">UPCOMING</div>
+          <div class="p-btn p-btn-primary" style="margin-top:4px">Mark as complete</div>
+        </div>
+      </div>
+      <div class="phone-nav" style="justify-content:center;gap:24px">
+        <div class="phone-nav-item active"><img src="assets/icons/car.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>My trips</span></div>
+        <div class="phone-nav-item"><img src="assets/icons/logout.svg" class="icon nav-icon" width="14" height="14" alt="" aria-hidden="true"><span>Sign out</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cleaner-only view -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State G5 · Cleaner role — filtered view</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">GRACE · HOUSEKEEPING</span></div>
+      <div class="phone-content">
+        <div class="alert-box alert-info" style="margin-bottom:6px">Housekeeping view — billing hidden</div>
+        <p class="p-section">Assigned rooms</p>
+        <div style="border:0.5px solid #dc2626;border-radius:5px;padding:5px;margin-bottom:4px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:8.5px;font-weight:500">Room 1</span><span class="p-tag tag-dirty">DIRTY</span></div>
+          <div style="font-size:7.5px;margin-bottom:3px">Task: Express Refresh</div>
+          <div class="checklist-item"><div class="checkbox"></div><span>Empty bins</span></div>
+          <div class="checklist-item"><div class="checkbox"></div><span>Fresh towels</span></div>
+          <div class="p-btn p-btn-primary" style="margin-top:4px">Mark clean</div>
+        </div>
+        <div style="border:0.5px solid #16a34a;border-radius:5px;padding:5px">
+          <div style="display:flex;justify-content:space-between"><span style="font-size:8.5px;font-weight:500">Room 2</span><span class="p-tag tag-clean">CLEAN</span></div>
+          <div style="font-size:7.5px;color:var(--color-text-secondary);margin-top:2px">No action needed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Utility / generator log -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">State G6 · Utility & generator log</div>
+    <div class="phone">
+      <div class="phone-status"><span>9:41</span><span><span class="sync-dot sync-green"></span>OK</span></div>
+      <div class="phone-header"><span class="phone-header-title">UTILITY LOG</span></div>
+      <div class="phone-content">
+        <div class="p-btn p-btn-primary" style="margin-bottom:8px">+ Log new entry</div>
+        <p class="p-section">Latest readings</p>
+        <div class="p-row"><span class="p-label">Generator fuel</span><span class="p-val">72%</span></div>
+        <div class="p-row"><span class="p-label">Generator run hrs</span><span class="p-val">4.5h today</span></div>
+        <div class="p-row"><span class="p-label">Water storage</span><span class="p-val">6,200 L</span></div>
+        <div class="p-row"><span class="p-label">Last full tank</span><span class="p-val">May 21</span></div>
+        <hr class="p-divider">
+        <div class="alert-box alert-warn" style="margin-top:4px">⚠ Generator fuel below 75% — schedule refuel within 3 days.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== CUSTOMER PORTAL ===== -->
+<p class="section-header">Customer-facing — online deposit portal (web browser viewport)</p>
+<p class="desc">This screen is accessed via a secure link sent to the guest. It renders in a standard web browser, not the staff app.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+
+  <!-- Deposit portal -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">Deposit & terms portal</div>
+    <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px;max-width:320px">
+      <div style="font-size:11px;font-weight:500;margin-bottom:8px;text-align:center;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:8px">🏔 Musasa Hills · Secure Deposit</div>
+      <p class="p-section">Reservation summary</p>
+      <div class="p-row"><span class="p-label">Guest</span><span>M. Ndlovu</span></div>
+      <div class="p-row"><span class="p-label">Stay</span><span>Jun 12–15 (3 nights)</span></div>
+      <div class="p-row"><span class="p-label">Suite</span><span>Room 2 · Luxury Double</span></div>
+      <p class="p-section" style="margin-top:8px">Financial breakdown</p>
+      <div class="p-row"><span class="p-label">Base rate ($120/nt)</span><span>$360.00</span></div>
+      <div class="p-row"><span class="p-label">Online booking fee</span><span>$5.00</span></div>
+      <div class="p-total"><span>Gross total</span><span>$365.00</span></div>
+      <div style="background:var(--color-background-info);border-radius:5px;padding:8px;margin-top:8px;text-align:center">
+        <div style="font-size:9px;color:var(--color-text-info);margin-bottom:2px">Required deposit (50%)</div>
+        <div style="font-size:16px;font-weight:500;color:var(--color-text-info)">$182.50</div>
+      </div>
+      <div class="alert-box alert-warn" style="margin-top:8px;font-size:8px">Cancellations incur 15% fee ($54.75). Refundable only if cancelled 24h+ before check-in (by Jun 11, 14:00 CAT).</div>
+      <div class="checklist-item" style="margin-top:8px;align-items:flex-start"><div class="checkbox" style="margin-top:1px"></div><span style="font-size:8.5px;line-height:1.5">I understand the 15% cancellation policy and adults-only restrictions.</span></div>
+      <div class="p-btn p-btn-primary" style="margin-top:8px;padding:6px">💳 Pay with Card (DPO)</div>
+      <div class="p-btn" style="margin-top:4px;padding:6px">📱 Mobile Money (Ecocash/ZIPIT)</div>
+    </div>
+  </div>
+
+  <!-- Pre-arrival form -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">Pre-arrival curation form (sent 48h before)</div>
+    <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px;max-width:320px">
+      <div style="font-size:11px;font-weight:500;margin-bottom:4px;text-align:center">Welcome, M. Ndlovu 👋</div>
+      <div style="font-size:9px;color:var(--color-text-secondary);text-align:center;margin-bottom:10px;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:8px">Arriving Jun 12 · Room 2</div>
+      <div style="font-size:9px;color:var(--color-text-secondary);margin-bottom:3px">Dietary restrictions or preferences?</div>
+      <div class="p-input" style="height:36px;margin-bottom:8px">None / Vegetarian / Gluten-free…</div>
+      <div style="font-size:9px;color:var(--color-text-secondary);margin-bottom:3px">Estimated arrival time</div>
+      <div class="p-input" style="display:flex;align-items:center;margin-bottom:8px">14:00 ▾</div>
+      <div style="font-size:9px;color:var(--color-text-secondary);margin-bottom:3px">Any special requests?</div>
+      <div class="p-input" style="height:36px;margin-bottom:8px">Anniversary, extra pillows…</div>
+      <div class="p-btn p-btn-primary">Submit preferences →</div>
+      <div style="font-size:7.5px;color:var(--color-text-tertiary);text-align:center;margin-top:6px">Your preferences are passed directly to the lodge team.</div>
+    </div>
+  </div>
+
+  <!-- Exit feedback -->
+  <div>
+    <div style="font-size:9px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">Guest feedback / review gate (on checkout)</div>
+    <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px;max-width:320px">
+      <div style="font-size:11px;font-weight:500;margin-bottom:4px;text-align:center">How was your stay?</div>
+      <div style="font-size:9px;color:var(--color-text-secondary);text-align:center;margin-bottom:10px">J. Smith · Room 1 · May 17–19</div>
+      <div style="display:flex;justify-content:center;gap:8px;margin-bottom:10px;font-size:20px">⭐⭐⭐⭐⭐</div>
+      <div style="font-size:9px;color:var(--color-text-secondary);margin-bottom:3px">Tell us about your experience</div>
+      <div class="p-input" style="height:50px;margin-bottom:8px">Everything was wonderful…</div>
+      <div class="p-btn p-btn-primary">Submit feedback</div>
+      <div style="font-size:7.5px;color:var(--color-text-tertiary);margin-top:6px;text-align:center">Ratings of 4–5★ will be invited to leave a public review. Constructive feedback goes privately to management.</div>
+    </div>
+  </div>
+
+</div>
